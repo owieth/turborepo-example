@@ -10,12 +10,13 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "nextra": "^4.6.1",
-    "nextra-theme-docs": "^4.6.1",
+    "nextra": "4.6.1",
+    "nextra-theme-docs": "4.6.1",
     "ui": "workspace:*"
   },
   "devDependencies": {
     "eslint-config-custom": "workspace:*",
-    "tsconfig": "workspace:*"
+    "tsconfig": "workspace:*",
+    "typescript": "6.0.3"
   }
 }
