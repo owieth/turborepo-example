@@ -33,6 +33,7 @@
     "prettier-plugin-tailwindcss": "^0.8.0",
     "syncpack": "^15.3.3",
     "turbo": "^2.11.2",
+    "vite": "8.4.5",
     "vitest": "^5.0.1"
   },
   "packageManager": "pnpm@10.29.3",
