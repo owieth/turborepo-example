@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "eslint \"**/*.ts*\"",
     "test": "vitest run",
-    "ui:add": "pnpm dlx shadcn-ui@latest add"
+    "ui:add": "pnpm dlx shadcn@4.24.1 add"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
