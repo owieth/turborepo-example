@@ -21,7 +21,7 @@ Or manually create components in the `components/` directory following the exist
 Import components in any app:
 
 ```tsx
-import { Button } from '@ui/components/button';
+import { Button } from 'ui/components/button';
 ```
 
 ## Styling
