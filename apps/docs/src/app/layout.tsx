@@ -21,7 +21,11 @@ export const metadata: Metadata = {
 };
 
 const navbar = (
-  <Navbar logo={<b>Turborepo Example</b>} projectLink={REPOSITORY_URL} />
+  <Navbar
+    logo={<b>Turborepo Example</b>}
+    logoLink="/docs"
+    projectLink={REPOSITORY_URL}
+  />
 );
 const footer = (
   <Footer>MIT {new Date().getFullYear()} © Olivier Winkler.</Footer>
