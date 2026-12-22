@@ -8,7 +8,8 @@
     "lint": "turbo lint",
     "check-types": "turbo check-types",
     "clean": "turbo clean",
-    "prettier": "prettier --write --ignore-path .gitignore .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "turbo test",
     "prepare": "husky"
   },
