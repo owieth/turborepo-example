@@ -28,8 +28,6 @@
   --text-md: 1.5em;
   --text-lg: 3em;
 
-  --height-screen: 100vh /* fallback for Opera, IE and etc. */, 100dvh;
-
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
