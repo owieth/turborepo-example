@@ -73,6 +73,21 @@ turborepo-example/
   pnpm-workspace.yaml    Workspace definition
 ```
 
+## Deployment
+
+Deploy each app as its own [Vercel](https://vercel.com/) project from the same repository:
+
+| Project | Root Directory | Environment variables                         |
+| ------- | -------------- | --------------------------------------------- |
+| Web     | `apps/web`     | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_DOCS_URL` |
+| Docs    | `apps/docs`    | `NEXT_PUBLIC_SITE_URL`                        |
+
+- `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_SITE_URL` are the public URLs of the web and docs apps. `NEXT_PUBLIC_DOCS_URL` is the docs link shown in the web app, including the `/docs` path.
+- Vercel skips builds of unaffected projects for repositories connected through GitHub.
+- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally.
+
+See the [deployment guide](apps/docs/content/docs/deployment.mdx) for the full setup, including other Git providers.
+
 ## Tech Stack
 
 - [Next.js 16](https://nextjs.org/) — React framework
