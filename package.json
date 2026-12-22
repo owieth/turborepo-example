@@ -24,7 +24,6 @@
     "next": "16.5.3"
   },
   "devDependencies": {
-    "@turbo/gen": "2.11.17",
     "eslint": "10.17.0",
     "eslint-config-custom": "workspace:*",
     "husky": "9.1.7",
