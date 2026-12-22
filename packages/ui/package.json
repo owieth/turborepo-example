@@ -1,7 +1,14 @@
 {
   "name": "ui",
   "version": "0.0.0",
+  "private": true,
   "license": "MIT",
+  "exports": {
+    "./components/*": "./components/*.tsx",
+    "./lib/*": "./lib/*.ts",
+    "./styles/*": "./styles/*",
+    "./postcss.config": "./postcss.config.js"
+  },
   "scripts": {
     "lint": "eslint \"**/*.ts*\"",
     "test": "vitest run",
