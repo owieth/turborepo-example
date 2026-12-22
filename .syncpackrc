@@ -1,9 +1,17 @@
 {
+  "semverGroups": [
+    {
+      "dependencyTypes": ["!peer"],
+      "range": ""
+    }
+  ],
   "versionGroups": [
     {
-      "dependencies": [
-        "$LOCAL"
-      ],
+      "dependencies": ["$LOCAL"],
+      "isIgnored": true
+    },
+    {
+      "dependencyTypes": ["peer"],
       "isIgnored": true
     }
   ]
