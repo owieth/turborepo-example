@@ -7,7 +7,8 @@ import {
 } from '@ui/components/card';
 import { ThemeToggle } from '@ui/components/theme-toggle';
 
-const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || 'http://localhost:3001';
+const DOCS_URL =
+  process.env.NEXT_PUBLIC_DOCS_URL || 'http://localhost:3001/docs';
 
 const FEATURES = [
   {
