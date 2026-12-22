@@ -31,8 +31,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
 
+      - name: Lint, check types and test
+        run: pnpm turbo run lint check-types test
+
+      # Separate from check-types: both use .next/types and race when run together.
       - name: Build
-        run: pnpm build
+        run: pnpm turbo run build
