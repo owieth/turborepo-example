@@ -49,13 +49,14 @@ pnpm dev
 
 ## Scripts
 
-| Command         | Description                        |
-| --------------- | ---------------------------------- |
-| `pnpm dev`      | Start all apps in development mode |
-| `pnpm build`    | Build all apps and packages        |
-| `pnpm lint`     | Lint all apps and packages         |
-| `pnpm clean`    | Clean all build outputs            |
-| `pnpm prettier` | Format all files                   |
+| Command             | Description                        |
+| ------------------- | ---------------------------------- |
+| `pnpm dev`          | Start all apps in development mode |
+| `pnpm build`        | Build all apps and packages        |
+| `pnpm lint`         | Lint all apps and packages         |
+| `pnpm clean`        | Clean all build outputs            |
+| `pnpm format`       | Format all files                   |
+| `pnpm format:check` | Check formatting without writing   |
 
 ## Project Structure
 

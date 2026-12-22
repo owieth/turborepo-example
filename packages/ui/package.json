@@ -10,7 +10,7 @@
     "./postcss.config": "./postcss.config.js"
   },
   "scripts": {
-    "lint": "eslint \"**/*.ts*\"",
+    "lint": "eslint .",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "ui:add": "pnpm dlx shadcn@4.24.1 add"

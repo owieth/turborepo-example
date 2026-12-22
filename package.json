@@ -8,7 +8,8 @@
     "lint": "turbo lint",
     "check-types": "turbo check-types",
     "clean": "turbo clean",
-    "prettier": "prettier --write --ignore-path .gitignore .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "turbo test",
     "prepare": "husky"
   },
@@ -39,21 +40,8 @@
   "packageManager": "pnpm@10.29.3",
   "pnpm": {
     "overrides": {
-      "@xmldom/xmldom@>=0.9.0 <0.9.12": "0.9.12",
-      "brace-expansion@<1.1.21": "1.1.22",
-      "brace-expansion@>=2.0.0 <2.0.3": "2.0.3",
-      "brace-expansion@>=3.0.0 <5.0.12": "5.1.6",
-      "cross-spawn@>=7.0.0 <7.1.1": "7.1.2",
-      "dompurify@<3.5.0": "3.5.2",
-      "flatted": "3.4.2",
-      "katex@<0.18.2": "0.18.11",
-      "lodash-es@<4.18.1": "4.18.1",
-      "mermaid@<11.16.1": "11.17.2",
-      "minimatch@<3.1.4": "3.1.5",
-      "minimatch@>=7.0.0 <11.0.8": "11.0.20",
-      "picomatch@<2.3.2": "2.3.2",
-      "picomatch@>=4.0.0 <4.0.4": "4.0.4",
-      "yaml@>=2.0.0 <2.8.3": "2.8.3"
+      "katex@<0.18.2": "0.18.10",
+      "minimatch@>=7.0.0 <11.0.8": "11.0.22"
     },
     "onlyBuiltDependencies": [
       "core-js-pure",
