@@ -81,11 +81,7 @@ export default function Home() {
             {FEATURES.map(feature => (
               <Card key={feature.title}>
                 <CardHeader>
-                  <CardTitle
-                    role="heading"
-                    aria-level={3}
-                    className="text-sm text-balance"
-                  >
+                  <CardTitle className="text-sm text-balance">
                     {feature.title}
                   </CardTitle>
                   <CardDescription className="text-pretty">
