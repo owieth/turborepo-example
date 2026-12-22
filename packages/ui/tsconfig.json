@@ -4,8 +4,7 @@
   "exclude": ["dist", "build", "node_modules"],
   "compilerOptions": {
     "paths": {
-      "@ui/*": ["./*"],
-      "@ui/componets/ui*": ["./components/ui*"]
+      "@ui/*": ["./*"]
     }
   }
 }
