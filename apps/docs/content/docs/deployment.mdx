@@ -1,0 +1,57 @@
+---
+title: Deployment
+description: Deploy the web and docs apps to Vercel
+---
+
+# Deployment
+
+Each app deploys as its own [Vercel](https://vercel.com/) project, both connected to the same Git repository.
+
+## Create the Projects
+
+[Import the repository](https://vercel.com/new) twice, once per app, and set the Root Directory of each project:
+
+| Project | Root Directory |
+| ------- | -------------- |
+| Web     | `apps/web`     |
+| Docs    | `apps/docs`    |
+
+Vercel detects Next.js, pnpm, and Turborepo, so the install and build commands need no changes.
+
+## Environment Variables
+
+Set these in the project settings, then redeploy. They are read at build time.
+
+| Project | Variable               | Example                         |
+| ------- | ---------------------- | ------------------------------- |
+| Web     | `NEXT_PUBLIC_APP_URL`  | `https://example.com`           |
+| Web     | `NEXT_PUBLIC_DOCS_URL` | `https://docs.example.com/docs` |
+| Docs    | `NEXT_PUBLIC_SITE_URL` | `https://docs.example.com`      |
+
+- `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_SITE_URL` are the public URLs of each app, used for its sitemap, robots.txt, and metadata.
+- `NEXT_PUBLIC_DOCS_URL` is the docs link shown in the web app.
+
+The docs pages live under `/docs`, so include that path in `NEXT_PUBLIC_DOCS_URL`. Without these variables, the sitemap and robots.txt point to `localhost`.
+
+When you add a variable, also declare it in the `turbo.json` of the app that uses it, so that changing its value invalidates the build cache.
+
+## Skip Unaffected Builds
+
+For repositories connected through GitHub, Vercel skips projects that a commit does not affect. No configuration is needed.
+
+With another Git provider, set the Ignored Build Step in the project settings. For the web project:
+
+```bash
+npx turbo query affected --base=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^1} --packages web --exit-code
+```
+
+Use `--packages docs` for the docs project. This replaces the deprecated `turbo-ignore` package.
+
+## Remote Caching
+
+Builds on Vercel use [Remote Caching](https://vercel.com/docs/monorepos/remote-caching) automatically. To share the same cache with your local machine, run this from the repository root:
+
+```bash
+pnpm turbo login
+pnpm turbo link
+```
