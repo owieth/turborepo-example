@@ -5,7 +5,7 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_APP_URL,
+  metadataBase: process.env.NEXT_PUBLIC_APP_URL || undefined,
   title: {
     default: 'Web — Turborepo Example',
     template: '%s — Turborepo Example',
