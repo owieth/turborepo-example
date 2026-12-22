@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
-import './globals.css';
+import 'ui/styles/globals.css';
 
 import { Providers } from './providers';
 
@@ -28,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="bg-background text-foreground">
+      <body>
         <Providers>{children}</Providers>
       </body>
     </html>
