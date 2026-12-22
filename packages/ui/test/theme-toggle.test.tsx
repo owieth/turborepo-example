@@ -1,18 +1,10 @@
-import { createRequire } from 'node:module';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useTheme } from 'next-themes';
+import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeToggle } from '../components/theme-toggle';
 
 vi.mock('next-themes', () => ({ useTheme: vi.fn() }));
-
-// react-dom is not a direct dependency of this package.
-const requireFromTestingLibrary = createRequire(
-  createRequire(import.meta.url).resolve('@testing-library/react'),
-);
-const { renderToString } = requireFromTestingLibrary('react-dom/server') as {
-  renderToString: (element: React.ReactElement) => string;
-};
 
 const setTheme = vi.fn();
 
