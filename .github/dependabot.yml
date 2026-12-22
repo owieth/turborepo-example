@@ -25,7 +25,6 @@ updates:
       turbo:
         patterns:
           - 'turbo'
-          - '@turbo/gen'
           - 'eslint-config-turbo'
 
   - package-ecosystem: 'github-actions' # See documentation for possible values
