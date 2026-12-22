@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "turbo test",
+    "test:smoke": "turbo build && node --test scripts/smoke.test.mjs",
     "prepare": "husky"
   },
   "lint-staged": {
