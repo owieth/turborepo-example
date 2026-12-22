@@ -1,6 +1,14 @@
-import { Metadata } from 'next';
 import { Button } from '@ui/components/button';
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@ui/components/card';
 import { ThemeToggle } from '@ui/components/theme-toggle';
+
+const DOCS_URL =
+  process.env.NEXT_PUBLIC_DOCS_URL || 'http://localhost:3001/docs';
 
 const FEATURES = [
   {
@@ -35,27 +43,21 @@ const FEATURES = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: 'Web - Turborepo Example',
-};
-
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <div className="fixed top-4 right-4">
+    <div className="min-h-dvh">
+      <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))]">
         <ThemeToggle />
       </div>
       <header className="flex flex-col items-center justify-center px-4 pt-24 pb-16 text-center sm:pt-32">
-        <p className="mb-4 text-sm font-medium tracking-widest text-zinc-500 uppercase">
+        <p className="text-muted-foreground mb-4 text-sm font-medium tracking-widest uppercase">
           Monorepo Template
         </p>
-        <h1 className="max-w-2xl text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <h1 className="max-w-2xl text-5xl font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
           Turborepo
-          <span className="block bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent">
-            Example
-          </span>
+          <span className="text-muted-foreground block">Example</span>
         </h1>
-        <p className="mt-6 max-w-lg text-lg text-zinc-400">
+        <p className="text-muted-foreground mt-6 max-w-lg text-lg text-pretty">
           Everything you need to build, ship, and scale. Next.js 16, React 19,
           Tailwind CSS v4, and TypeScript.
         </p>
@@ -66,33 +68,34 @@ export default function Home() {
             </a>
           </Button>
           <Button variant="outline" asChild>
-            <a href="http://localhost:3001">Documentation</a>
+            <a href={DOCS_URL}>Documentation</a>
           </Button>
         </div>
       </header>
 
       <main className="mx-auto max-w-4xl px-4 pb-24">
         <section>
-          <h2 className="mb-8 text-center text-2xl font-bold text-white">
+          <h2 className="mb-8 text-center text-2xl font-bold text-balance">
             Features
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(feature => (
-              <div
-                key={feature.title}
-                className="rounded-lg border border-zinc-800 bg-zinc-900 p-6"
-              >
-                <h3 className="mb-2 text-sm font-semibold text-white">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-zinc-400">{feature.description}</p>
-              </div>
+              <Card key={feature.title}>
+                <CardHeader>
+                  <CardTitle className="text-sm text-balance">
+                    {feature.title}
+                  </CardTitle>
+                  <CardDescription className="text-pretty">
+                    {feature.description}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
             ))}
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-zinc-800 px-4 py-8 text-center text-sm text-zinc-500">
+      <footer className="text-muted-foreground border-t px-4 py-8 text-center text-sm">
         Built with Turborepo, Next.js, and Tailwind CSS.
       </footer>
     </div>
