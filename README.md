@@ -1,6 +1,6 @@
 # Turborepo Example
 
-A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 5.9, Turborepo, and pnpm workspaces.
+A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.
 
 ## Architecture
 
@@ -78,7 +78,7 @@ turborepo-example/
 - [Next.js 16](https://nextjs.org/) — React framework
 - [React 19](https://react.dev/) — UI library
 - [Tailwind CSS v4](https://tailwindcss.com/) — Utility-first CSS
-- [TypeScript 5.9](https://www.typescriptlang.org/) — Type safety
+- [TypeScript 6.0](https://www.typescriptlang.org/) — Type safety
 - [Turborepo](https://turbo.build/) — Build orchestration
 - [pnpm](https://pnpm.io/) — Package management
 - [shadcn/ui](https://ui.shadcn.com/) — Component primitives
