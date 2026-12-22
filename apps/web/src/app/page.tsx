@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 import { Button } from '@ui/components/button';
 import { ThemeToggle } from '@ui/components/theme-toggle';
 
@@ -36,10 +35,6 @@ const FEATURES = [
       'Fast, disk-efficient package management with native monorepo support.',
   },
 ];
-
-export const metadata: Metadata = {
-  title: 'Web - Turborepo Example',
-};
 
 export default function Home() {
   return (
