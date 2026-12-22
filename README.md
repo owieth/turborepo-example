@@ -57,6 +57,8 @@ pnpm dev
 | `pnpm clean`        | Clean all build outputs            |
 | `pnpm format`       | Format all files                   |
 | `pnpm format:check` | Check formatting without writing   |
+| `pnpm deps:lint`    | Check that dependencies are pinned |
+| `pnpm deps:fix`     | Pin dependencies to exact versions |
 
 ## Project Structure
 
