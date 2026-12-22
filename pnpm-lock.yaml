@@ -107,6 +107,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
     devDependencies:
+      '@types/react':
+        specifier: 19.3.4
+        version: 19.3.4
       eslint-config-custom:
         specifier: workspace:*
         version: link:../../packages/eslint-config-custom
