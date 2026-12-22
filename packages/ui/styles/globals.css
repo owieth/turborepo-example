@@ -23,11 +23,6 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 
-  --text-sm: 0.8em;
-  --text-base: 1em;
-  --text-md: 1.5em;
-  --text-lg: 3em;
-
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
