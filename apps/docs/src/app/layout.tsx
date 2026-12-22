@@ -6,6 +6,8 @@ import 'nextra-theme-docs/style.css';
 
 import { SITE_URL } from '../lib/site-url';
 
+const REPOSITORY_URL = 'https://github.com/owieth/turborepo-example';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Turborepo Example — Documentation',
@@ -19,10 +21,7 @@ export const metadata: Metadata = {
 };
 
 const navbar = (
-  <Navbar
-    logo={<b>Turborepo Example</b>}
-    // ... Your additional navbar options
-  />
+  <Navbar logo={<b>Turborepo Example</b>} projectLink={REPOSITORY_URL} />
 );
 const footer = (
   <Footer>MIT {new Date().getFullYear()} © Olivier Winkler.</Footer>
@@ -34,26 +33,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      // Not required, but good for SEO
-      lang="en"
-      // Required to be set
-      dir="ltr"
-      // Suggested by `next-themes` package https://github.com/pacocoursey/next-themes#with-app
-      suppressHydrationWarning
-    >
-      <Head
-      // ... Your additional head options
-      >
-        {/* Your additional tags should be passed as `children` of `<Head>` element */}
-      </Head>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <Head />
       <body>
         <Layout
           navbar={navbar}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/owieth/turborepo-example/tree/main/apps/docs"
+          docsRepositoryBase={`${REPOSITORY_URL}/tree/main/apps/docs`}
           footer={footer}
-          // ... Your additional layout options
         >
           {children}
         </Layout>
