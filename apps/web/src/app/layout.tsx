@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   },
   description:
     'A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, and TypeScript.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Turborepo Example',
+    url: './',
+  },
 };
 
 export const viewport: Viewport = {
