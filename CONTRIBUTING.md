@@ -23,6 +23,7 @@ pnpm dev
 
    ```bash
    pnpm format:check
+   pnpm deps:lint
    pnpm lint
    pnpm check-types
    pnpm test

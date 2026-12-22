@@ -13,6 +13,8 @@
     "clean": "turbo clean",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "deps:lint": "syncpack lint",
+    "deps:fix": "syncpack fix",
     "test": "turbo test",
     "test:smoke": "turbo build && node --test scripts/smoke.test.mjs",
     "prepare": "husky"

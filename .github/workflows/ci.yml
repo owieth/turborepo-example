@@ -42,6 +42,9 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
+      - name: Check dependency versions
+        run: pnpm deps:lint
+
       - name: Lint, check types and test
         run: pnpm turbo run lint check-types test
 
