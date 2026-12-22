@@ -4,6 +4,7 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint \"**/*.ts*\"",
+    "check-types": "tsc --noEmit",
     "test": "vitest run",
     "ui:add": "pnpm dlx shadcn-ui@latest add"
   },
