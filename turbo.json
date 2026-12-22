@@ -7,7 +7,9 @@
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "lint": {},
-    "check-types": {},
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
     "dev": {
       "cache": false,
       "persistent": true
@@ -16,9 +18,8 @@
       "cache": false
     },
     "test": {
-      "dependsOn": ["^build"],
       "cache": true,
-      "outputs": ["coverage/**"]
+      "outputs": []
     }
   }
 }
