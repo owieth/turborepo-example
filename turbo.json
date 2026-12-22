@@ -6,7 +6,13 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
-    "lint": {},
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.mjs",
+        "$TURBO_ROOT$/turbo.json"
+      ]
+    },
     "check-types": {
       "dependsOn": ["^check-types"]
     },
@@ -18,6 +24,7 @@
       "cache": false
     },
     "test": {
+      "dependsOn": ["^test"],
       "cache": true,
       "outputs": ["coverage/**"]
     }
