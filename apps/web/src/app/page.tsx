@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import { Button } from '@ui/components/button';
 import { ThemeToggle } from '@ui/components/theme-toggle';
 
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || 'http://localhost:3001';
+
 const FEATURES = [
   {
     title: 'Turborepo Caching',
@@ -66,7 +68,7 @@ export default function Home() {
             </a>
           </Button>
           <Button variant="outline" asChild>
-            <a href="http://localhost:3001">Documentation</a>
+            <a href={DOCS_URL}>Documentation</a>
           </Button>
         </div>
       </header>
