@@ -12,7 +12,7 @@
   "scripts": {
     "lint": "eslint .",
     "check-types": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "ui:add": "pnpm dlx shadcn@4.24.1 add"
   },
   "devDependencies": {
@@ -23,6 +23,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint-config-custom": "workspace:*",
     "jsdom": "31.3.0",
     "next-themes": "0.4.6",

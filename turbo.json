@@ -26,7 +26,7 @@
     "test": {
       "dependsOn": ["^test"],
       "cache": true,
-      "outputs": []
+      "outputs": ["coverage/**"]
     }
   }
 }
