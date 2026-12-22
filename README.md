@@ -54,6 +54,8 @@ pnpm dev
 | `pnpm dev`          | Start all apps in development mode |
 | `pnpm build`        | Build all apps and packages        |
 | `pnpm lint`         | Lint all apps and packages         |
+| `pnpm test`         | Run UI unit tests with coverage    |
+| `pnpm test:smoke`   | Build and smoke test both apps     |
 | `pnpm clean`        | Clean all build outputs            |
 | `pnpm format`       | Format all files                   |
 | `pnpm format:check` | Check formatting without writing   |
