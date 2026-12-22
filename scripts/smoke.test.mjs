@@ -4,6 +4,14 @@ import { once } from 'node:events';
 import { after, before, describe, it } from 'node:test';
 
 const STARTUP_TIMEOUT_MS = 60_000;
+const runningServers = new Set();
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    for (const server of runningServers) process.kill(-server.pid);
+    process.exit(1);
+  });
+}
 
 function waitForUrl(server) {
   return new Promise((resolve, reject) => {
@@ -36,13 +44,15 @@ for (const { app, indexPath } of APPS) {
           detached: true,
           stdio: ['ignore', 'pipe', 'inherit'],
         });
+        runningServers.add(server);
+        server.once('exit', () => runningServers.delete(server));
         url = await waitForUrl(server);
       },
       { timeout: STARTUP_TIMEOUT_MS },
     );
 
     after(async () => {
-      if (server.exitCode !== null) return;
+      if (!runningServers.has(server)) return;
       process.kill(-server.pid);
       await once(server, 'exit');
     });
