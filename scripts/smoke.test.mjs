@@ -30,13 +30,16 @@ for (const { app, indexPath } of APPS) {
     let server;
     let url;
 
-    before(async () => {
-      server = spawn('pnpm', ['--filter', app, 'start', '--port', '0'], {
-        detached: true,
-        stdio: ['ignore', 'pipe', 'inherit'],
-      });
-      url = await waitForUrl(server);
-    });
+    before(
+      async () => {
+        server = spawn('pnpm', ['--filter', app, 'start', '--port', '0'], {
+          detached: true,
+          stdio: ['ignore', 'pipe', 'inherit'],
+        });
+        url = await waitForUrl(server);
+      },
+      { timeout: STARTUP_TIMEOUT_MS },
+    );
 
     after(async () => {
       if (server.exitCode !== null) return;
