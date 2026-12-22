@@ -22,7 +22,10 @@ pnpm dev
 2. Make your changes and verify:
 
    ```bash
+   pnpm format:check
    pnpm lint
+   pnpm check-types
+   pnpm test
    pnpm build
    ```
 
