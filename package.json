@@ -22,9 +22,6 @@
       "prettier --write"
     ]
   },
-  "dependencies": {
-    "next": "16.5.3"
-  },
   "devDependencies": {
     "eslint": "10.17.0",
     "eslint-config-custom": "workspace:*",
