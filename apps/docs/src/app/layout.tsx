@@ -1,12 +1,21 @@
+import type { Metadata } from 'next';
 import { Footer, Layout, Navbar } from 'nextra-theme-docs';
 import { Head } from 'nextra/components';
 import { getPageMap } from 'nextra/page-map';
 import 'nextra-theme-docs/style.css';
 
-export const metadata = {
+import { SITE_URL } from '../lib/site-url';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Turborepo Example — Documentation',
   description:
     'Documentation for the Turborepo Example monorepo template. Built with Next.js 16, React 19, Tailwind CSS v4, and TypeScript.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Turborepo Example — Documentation',
+    url: './',
+  },
 };
 
 const navbar = (
