@@ -1,0 +1,4 @@
+/* The tint behind inline code drops its contrast below 4.5:1 in callouts. */
+.nextra-callout :not(pre) > code.nextra-code {
+  background-color: transparent;
+}
