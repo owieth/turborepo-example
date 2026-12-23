@@ -303,8 +303,8 @@ export default function Home() {
             <DocsWindow />
           </div>
           <figcaption className="text-muted-foreground mt-5 text-sm text-pretty">
-            A sample settings screen in the web app and a real page from the
-            docs. Same buttons, fields and cards, from one package.
+            A sample settings screen in the web app and a shortened example of a
+            docs page. Same buttons, fields and cards, from one package.
           </figcaption>
         </figure>
 
