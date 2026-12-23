@@ -35,6 +35,21 @@ updates:
         patterns:
           - 'turbo'
           - 'eslint-config-turbo'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+      tailwindcss:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+      # Keep last: a dependency joins the first group that matches.
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: 'github-actions' # See documentation for possible values
     directory: '/' # Location of package manifests
