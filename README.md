@@ -1,6 +1,21 @@
 # Turborepo Example
 
-A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.
+[![CI](https://github.com/owieth/turborepo-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/owieth/turborepo-example/actions/workflows/ci.yml)
+
+A small, finished Next.js monorepo with an app, a docs site and a shared UI package. No accounts needed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-dark.png">
+  <img alt="Home page of the web app: a short text about the template with a button, an input, a badge and other shared components inside the sentences" src=".github/assets/screenshot-light.png">
+</picture>
+
+## Why This Template
+
+- **Small enough to read.** Two apps, one UI package with six components, and two config packages.
+- **Finished.** Formatting, lint, types, unit tests, builds and a smoke test of both apps run on every pull request.
+- **Nothing to sign up for.** No database, login or API keys. `pnpm install` and `pnpm dev` are enough to start.
+
+Built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.
 
 ## Architecture
 
