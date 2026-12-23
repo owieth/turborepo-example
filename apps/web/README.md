@@ -4,6 +4,8 @@ Next.js application with Tailwind CSS and shared UI components.
 
 ## Development
 
+From the repository root:
+
 ```bash
 pnpm dev --filter web
 ```
@@ -12,7 +14,7 @@ Runs on [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local`:
+In `apps/web`, copy `.env.example` to `.env.local`:
 
 ```bash
 cp .env.example .env.local

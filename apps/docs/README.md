@@ -4,6 +4,8 @@ Nextra-powered documentation site with MDX, full-text search, and theme customiz
 
 ## Development
 
+From the repository root:
+
 ```bash
 pnpm dev --filter docs
 ```
@@ -12,11 +14,11 @@ Runs on [http://localhost:3001/docs](http://localhost:3001/docs).
 
 ## Content Structure
 
-Documentation pages live in `content/docs/`. Add `.mdx` files to create new pages. Navigation is configured in `content/docs/_meta.global.tsx`.
+Documentation pages live in `content/docs/`. Add `.mdx` files to create new pages. `content/docs/_meta.ts` sets their order in the sidebar; pages it does not list come last.
 
 ## Search
 
-Search is powered by Pagefind and works after building:
+Search is powered by Pagefind and works after building from the repository root:
 
 ```bash
 pnpm build --filter docs
