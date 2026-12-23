@@ -27,7 +27,7 @@ const CONTENTS = [
   },
   {
     title: 'Tests',
-    description: 'A unit test per component and a smoke test for both apps',
+    description: 'A unit test per component; pnpm test:smoke checks both apps',
     code: 'pnpm test',
   },
   {
