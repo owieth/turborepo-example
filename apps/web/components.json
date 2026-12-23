@@ -12,7 +12,7 @@
   "aliases": {
     "ui": "@repo/ui/components",
     "components": "@/components",
-    "hooks": "@/hooks",
+    "hooks": "@repo/ui/hooks",
     "lib": "@/lib",
     "utils": "@repo/ui/lib/utils"
   }
