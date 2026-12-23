@@ -14,7 +14,7 @@ Shared React component library built with shadcn/ui, Radix primitives, and Tailw
 pnpm ui:add label
 ```
 
-Then follow the cleanup steps in [`ui-components.mdx`](../../apps/docs/content/docs/ui-components.mdx#adding-components): the CLI adds an external `cn` package that must be replaced with `@ui/lib/utils`.
+The new files work without changes. See [`ui-components.mdx`](../../apps/docs/content/docs/ui-components.mdx#adding-components) for details.
 
 Or manually create components in the `components/` directory following the existing patterns.
 
