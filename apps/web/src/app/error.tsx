@@ -15,8 +15,8 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
-      <h2 className="text-2xl font-bold text-balance">Something went wrong</h2>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
+      <h1 className="text-2xl font-bold text-balance">Something went wrong</h1>
       <p className="text-muted-foreground text-pretty">
         An unexpected error occurred. Please try again.
       </p>
@@ -26,6 +26,6 @@ export default function Error({
         </p>
       )}
       <Button onClick={reset}>Try again</Button>
-    </div>
+    </main>
   );
 }
