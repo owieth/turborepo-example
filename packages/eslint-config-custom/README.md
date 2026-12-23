@@ -10,10 +10,13 @@ Shared ESLint configuration extending Next.js, Turborepo, and Prettier rules.
 
 ## Usage
 
-Extend in your `.eslintrc.js`:
+Add `"eslint-config-custom": "workspace:*"` to the `devDependencies` of your app or package, then create an `eslint.config.mjs`:
 
 ```js
-module.exports = {
-  extends: ['custom'],
-};
+import customConfig from 'eslint-config-custom';
+
+/** @type {import('eslint').Linter.Config[]} */
+const config = [...customConfig];
+
+export default config;
 ```

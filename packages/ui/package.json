@@ -13,6 +13,7 @@
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
     "test": "vitest run --coverage",
+    "clean": "rm -rf coverage",
     "ui:add": "pnpm dlx shadcn@4.24.1 add"
   },
   "devDependencies": {
@@ -43,9 +44,8 @@
   "dependencies": {
     "@radix-ui/react-slot": "1.5.4",
     "class-variance-authority": "0.7.1",
-    "clsx": "2.1.1",
+    "cn": "0.5.2",
     "lucide-react": "1.94.0",
-    "tailwind-merge": "3.7.3",
     "tw-animate-css": "1.5.0"
   }
 }

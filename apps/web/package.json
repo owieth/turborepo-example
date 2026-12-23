@@ -6,6 +6,7 @@
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
+    "clean": "rm -rf .next",
     "check-types": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0"
   },

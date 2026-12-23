@@ -54,33 +54,13 @@ cd packages/ui
 pnpm ui:add label
 ```
 
-The shadcn registry ships components that import `cn` from the external `cn` package. The `utils` alias in `components.json` does not rewrite that import, and older CLI versions download the same files. After adding a component, clean it up by hand:
+The new files work as they are: they import `cn` from the [`cn`](https://github.com/shadcn-ui/cn) package, which `packages/ui` already uses. The pre-commit hook formats them when you commit.
 
-1. In each new file, change the import to the local helper:
+Review the dependency changes before you commit. Only packages the component needs should be added:
 
-   ```diff
-   - import { cn } from "cn"
-   + import { cn } from '@ui/lib/utils';
-   ```
-
-2. Remove the external package, still in `packages/ui`:
-
-   ```bash
-   pnpm remove cn
-   ```
-
-3. From the repository root, format the new files and the lockfile. pnpm writes `pnpm-lock.yaml` in a different style than the committed one, so without this step the whole file shows up as changed. The lockfile is listed in `.prettierignore`, which is why it needs `--ignore-path`:
-
-   ```bash
-   pnpm exec prettier --write packages/ui/components
-   pnpm exec prettier --write --ignore-path /dev/null pnpm-lock.yaml
-   ```
-
-4. Review the dependency changes. Only packages the component needs should be added, with exact versions and no `^` range:
-
-   ```bash
-   git diff --patience packages/ui/package.json pnpm-lock.yaml
-   ```
+```bash
+git diff --patience package.json ../../pnpm-lock.yaml
+```
 
 Or create components manually in `packages/ui/components/` following the existing patterns.
 
@@ -88,7 +68,7 @@ Or create components manually in `packages/ui/components/` following the existin
 
 ### `cn()`
 
-Combines class names with `clsx` and resolves Tailwind conflicts with `tailwind-merge`:
+Joins class names and resolves conflicts between Tailwind classes, using the [`cn`](https://github.com/shadcn-ui/cn) package:
 
 ```tsx
 import { cn } from '@ui/lib/utils';

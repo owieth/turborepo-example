@@ -1,3 +1,22 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+autoInstallPeers: false
+saveExact: true
+
+# Minutes a version must be public before pnpm installs it (1 day).
+minimumReleaseAge: 1440
+
+overrides:
+  'katex@<0.18.2': 0.18.10
+  'minimatch@>=7.0.0 <11.0.8': 11.0.22
+
+allowBuilds:
+  core-js-pure: true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+patchedDependencies:
+  nextra-theme-docs@4.6.1: patches/nextra-theme-docs@4.6.1.patch

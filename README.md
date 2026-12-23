@@ -38,7 +38,7 @@ Give every new app its own port in its `dev` script, for example `next dev --por
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 22 (22.22.2 or later), 24 (24.15.0 or later), or 26 and later
-- [pnpm](https://pnpm.io/) >= 10
+- [pnpm](https://pnpm.io/installation) >= 10
 
 ## Getting Started
 
@@ -51,18 +51,19 @@ pnpm dev
 
 ## Scripts
 
-| Command             | Description                        |
-| ------------------- | ---------------------------------- |
-| `pnpm dev`          | Start all apps in development mode |
-| `pnpm build`        | Build all apps and packages        |
-| `pnpm lint`         | Lint all apps and packages         |
-| `pnpm test`         | Run UI unit tests with coverage    |
-| `pnpm test:smoke`   | Build and smoke test both apps     |
-| `pnpm clean`        | Clean all build outputs            |
-| `pnpm format`       | Format all files                   |
-| `pnpm format:check` | Check formatting without writing   |
-| `pnpm deps:lint`    | Check that dependencies are pinned |
-| `pnpm deps:fix`     | Pin dependencies to exact versions |
+| Command             | Description                          |
+| ------------------- | ------------------------------------ |
+| `pnpm dev`          | Start all apps in development mode   |
+| `pnpm build`        | Build all apps and packages          |
+| `pnpm lint`         | Lint all apps and packages           |
+| `pnpm check-types`  | Check types in all apps and packages |
+| `pnpm test`         | Run UI unit tests with coverage      |
+| `pnpm test:smoke`   | Build and smoke test both apps       |
+| `pnpm clean`        | Clean all build outputs              |
+| `pnpm format`       | Format all files                     |
+| `pnpm format:check` | Check formatting without writing     |
+| `pnpm deps:lint`    | Check that dependencies are pinned   |
+| `pnpm deps:fix`     | Pin dependencies to exact versions   |
 
 ## Project Structure
 
