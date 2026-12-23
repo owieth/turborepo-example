@@ -17,13 +17,14 @@
     "deps:fix": "syncpack fix",
     "test": "turbo test",
     "test:smoke": "turbo build && node --test scripts/smoke.test.mjs",
-    "prepare": "husky"
+    "prepare": "husky || true"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs}": [
-      "eslint --fix"
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
     ],
-    "*.{ts,tsx,js,jsx,mjs,json,md,mdx,css,yaml,yml}": [
+    "*.{json,md,mdx,css,yaml,yml}": [
       "prettier --write"
     ]
   },
