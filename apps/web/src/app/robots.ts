@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { APP_URL } from '../lib/app-url';
+import { APP_URL } from '@/lib/app-url';
 
 export default function robots(): MetadataRoute.Robots {
   return {
