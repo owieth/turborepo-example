@@ -308,7 +308,8 @@ export default function Home() {
           <section id="start">
             <h2 className="text-2xl font-medium text-balance">Start</h2>
             <p className="text-muted-foreground mt-1.5 text-pretty">
-              You need Node.js 22 and pnpm 10 or later.
+              You need a current release of Node.js 22, 24 or 26, and pnpm 10 or
+              later.
             </p>
             <Card className="mt-7 px-6 py-5">
               <pre className="text-sm/loose wrap-anywhere whitespace-pre-wrap">
