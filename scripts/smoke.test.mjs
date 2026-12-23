@@ -75,6 +75,18 @@ for (const { app, indexPath } of APPS) {
       assert.equal(new URL(response.url).pathname, indexPath);
     });
 
+    it('serves its favicon and share image', async () => {
+      const page = await (await fetch(new URL(indexPath, url))).text();
+      const image = page.match(/property="og:image" content="([^"]+)"/)?.[1];
+      assert.ok(image, 'The page has no share image');
+
+      for (const path of ['/favicon.ico', new URL(image).pathname]) {
+        const response = await fetch(new URL(path, url));
+        assert.equal(response.status, 200, path);
+        assert.match(response.headers.get('content-type'), /^image\//, path);
+      }
+    });
+
     if (app === 'docs') {
       it('serves the search index', async () => {
         const response = await fetch(new URL('/_pagefind/pagefind.js', url));
