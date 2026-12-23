@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { NotFoundPage } from 'nextra-theme-docs';
-import { SkipNavContent } from 'nextra/components';
+import { DefaultNotFound } from 'fumadocs-ui/layouts/home/not-found';
+
+import DocsLayout from './docs/layout';
 
 export const metadata: Metadata = {
   title: '404: Page Not Found',
@@ -8,9 +9,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main>
-      <SkipNavContent />
-      <NotFoundPage />
-    </main>
+    <DocsLayout>
+      {/* The skip link of the layout points to this id. */}
+      <main id="nd-page" className="flex [grid-area:main]">
+        <DefaultNotFound />
+      </main>
+    </DocsLayout>
   );
 }

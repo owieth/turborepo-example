@@ -1,14 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { generateStaticParamsFor } from 'nextra/pages';
 
 import { SITE_URL } from '@/lib/site-url';
+import { source } from '@/lib/source';
 
-const getPages = generateStaticParamsFor('mdxPath');
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = await getPages();
-
-  return pages.map(({ mdxPath }) => ({
-    url: new URL([mdxPath].flat().join('/'), SITE_URL).href,
+export default function sitemap(): MetadataRoute.Sitemap {
+  return source.getPages().map(({ url }) => ({
+    url: new URL(url, SITE_URL).href,
   }));
 }

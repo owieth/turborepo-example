@@ -5,27 +5,28 @@
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
-    "postbuild": "rm -rf public/_pagefind && pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start",
-    "clean": "rm -rf .next public/_pagefind",
+    "clean": "rm -rf .next",
     "check-types": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
+    "fumadocs-core": "17.0.4",
+    "fumadocs-mdx": "16.1.6",
+    "fumadocs-ui": "17.0.4",
     "next": "16.5.3",
-    "nextra": "4.6.1",
-    "nextra-theme-docs": "4.6.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "ui": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint-config-custom": "workspace:*",
-    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
     "tsconfig": "workspace:*",
     "typescript": "6.0.3"
   }
