@@ -29,11 +29,11 @@ function waitForUrl(server) {
 }
 
 const APPS = [
-  { app: 'web', indexPath: '/' },
-  { app: 'docs', indexPath: '/docs' },
+  { app: 'web', indexPath: '/', heading: /<h1[^>]*>\s*The smallest Next\.js/ },
+  { app: 'docs', indexPath: '/docs', heading: /<h1[^>]*>\s*Turborepo/ },
 ];
 
-for (const { app, indexPath } of APPS) {
+for (const { app, indexPath, heading } of APPS) {
   describe(app, { timeout: STARTUP_TIMEOUT_MS }, () => {
     let server;
     let url;
@@ -61,7 +61,7 @@ for (const { app, indexPath } of APPS) {
       const response = await fetch(new URL(indexPath, url));
       assert.equal(response.status, 200);
       assert.ok(response.headers.has('x-nextjs-prerender'));
-      assert.match(await response.text(), /<h1[^>]*>\s*Turborepo/);
+      assert.match(await response.text(), heading);
     });
 
     it('leads from the root address to the index page', async () => {
