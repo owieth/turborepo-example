@@ -35,7 +35,7 @@ graph TD
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 22
+- [Node.js](https://nodejs.org/) 22 (22.22.2 or later), 24 (24.15.0 or later), or 26 and later
 - [pnpm](https://pnpm.io/) >= 10
 
 ## Getting Started
