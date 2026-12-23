@@ -25,6 +25,8 @@ graph TD
 | `apps/web`  | Next.js application with Tailwind CSS | 3000 |
 | `apps/docs` | Nextra documentation site             | 3001 |
 
+Give every new app its own port in its `dev` script, for example `next dev --port 3002`. Without one, it can take the port of another app and `pnpm dev` fails.
+
 ### Packages
 
 | Package                         | Description                                                 |
@@ -35,7 +37,7 @@ graph TD
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 22
+- [Node.js](https://nodejs.org/) 22 (22.22.2 or later), 24 (24.15.0 or later), or 26 and later
 - [pnpm](https://pnpm.io/) >= 10
 
 ## Getting Started

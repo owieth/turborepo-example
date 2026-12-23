@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "clean": "rm -rf .next",
-    "check-types": "tsc --noEmit",
-    "lint": "eslint ."
+    "check-types": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "26.6.12",
+    "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint-config-custom": "workspace:*",

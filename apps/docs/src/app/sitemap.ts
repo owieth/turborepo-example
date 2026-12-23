@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { generateStaticParamsFor } from 'nextra/pages';
 
-import { SITE_URL } from '../lib/site-url';
+import { SITE_URL } from '@/lib/site-url';
 
 const getPages = generateStaticParamsFor('mdxPath');
 
