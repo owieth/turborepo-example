@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Button } from '@ui/components/button';
+import { Button } from '@repo/ui/components/button';
 
 export default function Error({
   error,
