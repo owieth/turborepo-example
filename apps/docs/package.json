@@ -8,7 +8,7 @@
     "postbuild": "rm -rf public/_pagefind && pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start",
     "check-types": "next typegen && tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
     "next": "16.5.3",
