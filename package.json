@@ -17,7 +17,7 @@
     "deps:fix": "syncpack fix",
     "test": "turbo test",
     "test:smoke": "turbo build && node --test scripts/smoke.test.mjs",
-    "prepare": "husky"
+    "prepare": "husky || true"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs}": [
