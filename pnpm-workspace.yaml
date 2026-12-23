@@ -2,6 +2,9 @@ packages:
   - 'apps/*'
   - 'packages/*'
 
+autoInstallPeers: false
+saveExact: true
+
 overrides:
   'katex@<0.18.2': 0.18.10
   'minimatch@>=7.0.0 <11.0.8': 11.0.22
