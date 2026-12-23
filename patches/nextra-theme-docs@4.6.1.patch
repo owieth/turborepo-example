@@ -50,6 +50,19 @@ index cfd2b608f34fb08c40451686de32cc3b63e02eb0..ea02ea11ade047fb0c7c6a662a624fc2
        t1,
        t2
      ] });
+diff --git a/dist/mdx-components/wrapper.client.js b/dist/mdx-components/wrapper.client.js
+index 2805d8bc2499ddaca5df9848e5d6809faf847c5d..5361db9c046866735f7429b466a5d61c3f14b167 100644
+--- a/dist/mdx-components/wrapper.client.js
++++ b/dist/mdx-components/wrapper.client.js
+@@ -61,7 +61,7 @@ const ClientWrapper = (t0) => {
+   }
+   let t6;
+   if ($[14] !== date || $[15] !== themeConfig.lastUpdated) {
+-    t6 = date ? /* @__PURE__ */ jsx("div", { className: "x:mt-12 x:mb-8 x:text-xs x:text-gray-600 x:text-end x:dark:text-gray-400", children: cloneElement(themeConfig.lastUpdated, {
++    t6 = date ? /* @__PURE__ */ jsx("aside", { "aria-label": "Last updated", className: "x:mt-12 x:mb-8 x:text-xs x:text-gray-600 x:text-end x:dark:text-gray-400", children: cloneElement(themeConfig.lastUpdated, {
+       date: new Date(date)
+     }) }) : /* @__PURE__ */ jsx("div", { className: "x:mt-16" });
+     $[14] = date;
 diff --git a/dist/schemas.js b/dist/schemas.js
 index 060d0b98b76515e4f0a1cd9edb3c3f5d31597540..f17054ec71086d81f8242282a5e0bb42adbcb657 100644
 --- a/dist/schemas.js
