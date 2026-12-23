@@ -5,18 +5,18 @@ import { Button } from '@ui/components/button';
 
 export default function Error({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
-      <h2 className="text-2xl font-bold text-balance">Something went wrong</h2>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
+      <h1 className="text-2xl font-bold text-balance">Something went wrong</h1>
       <p className="text-muted-foreground text-pretty">
         An unexpected error occurred. Please try again.
       </p>
@@ -25,7 +25,7 @@ export default function Error({
           Error ID: <code>{error.digest}</code>
         </p>
       )}
-      <Button onClick={reset}>Try again</Button>
-    </div>
+      <Button onClick={retry}>Try again</Button>
+    </main>
   );
 }
