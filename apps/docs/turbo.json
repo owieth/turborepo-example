@@ -3,8 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["NEXT_PUBLIC_SITE_URL"],
-      "outputs": ["$TURBO_EXTENDS$", "public/_pagefind/**"]
+      "env": ["NEXT_PUBLIC_SITE_URL"]
     }
   }
 }
