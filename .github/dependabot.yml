@@ -9,6 +9,15 @@ updates:
     directory: '/' # Location of package manifests
     schedule:
       interval: 'weekly'
+    ignore:
+      # Remove once typescript-eslint supports TypeScript 6.1 or later, see
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      # and `npm view typescript-eslint peerDependencies.typescript`.
+      - dependency-name: 'typescript'
+        versions: ['>=6.1.0']
+      # Change the major version together with .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       nextra:
         patterns:
@@ -26,6 +35,21 @@ updates:
         patterns:
           - 'turbo'
           - 'eslint-config-turbo'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+      tailwindcss:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+      # Keep last: a dependency joins the first group that matches.
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: 'github-actions' # See documentation for possible values
     directory: '/' # Location of package manifests

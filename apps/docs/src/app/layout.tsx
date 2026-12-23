@@ -4,7 +4,7 @@ import { Head } from 'nextra/components';
 import { getPageMap } from 'nextra/page-map';
 import 'nextra-theme-docs/style.css';
 
-import { SITE_URL } from '../lib/site-url';
+import { SITE_URL } from '@/lib/site-url';
 
 const REPOSITORY_URL = 'https://github.com/owieth/turborepo-example';
 
