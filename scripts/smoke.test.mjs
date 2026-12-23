@@ -63,5 +63,12 @@ for (const { app, indexPath } of APPS) {
       assert.ok(response.headers.has('x-nextjs-prerender'));
       assert.match(await response.text(), /<h1[^>]*>\s*Turborepo/);
     });
+
+    if (app === 'docs') {
+      it('serves the search index', async () => {
+        const response = await fetch(new URL('/_pagefind/pagefind.js', url));
+        assert.equal(response.status, 200);
+      });
+    }
   });
 }
