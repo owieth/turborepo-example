@@ -76,9 +76,14 @@ const ENVIRONMENT_VARIABLES = [
   },
 ];
 
+const DEPLOY_PROJECTS = [
+  { name: 'Web', directory: 'apps/web' },
+  { name: 'Docs', directory: 'apps/docs' },
+];
+
 function Introduction() {
   return (
-    <div className="text-muted-foreground mx-auto max-w-4xl px-4 pt-8 text-2xl/11 sm:px-6 md:pt-18 md:text-4xl/relaxed">
+    <div className="text-muted-foreground mx-auto max-w-4xl px-4 pt-8 text-[1.6875rem]/11 sm:px-6 md:pt-18 md:text-4xl/relaxed">
       <h1 className="text-foreground inline font-medium">
         The smallest Next.js monorepo that is already finished.
       </h1>{' '}
@@ -222,13 +227,17 @@ function DocsWindow() {
           Import the repository twice, once per app, and set the root directory
           of each project.
         </p>
-        <Card className="mt-4 grid grid-cols-[4rem_1fr] gap-y-2.5 px-3.5 py-2.5 text-xs">
-          <span className="text-muted-foreground">Project</span>
-          <span className="text-muted-foreground">Root directory</span>
-          <span>Web</span>
-          <code>apps/web</code>
-          <span>Docs</span>
-          <code>apps/docs</code>
+        <Card className="mt-4 divide-y text-xs">
+          <div className="text-muted-foreground grid grid-cols-[4rem_1fr] px-3.5 py-2.5">
+            <span>Project</span>
+            <span>Root directory</span>
+          </div>
+          {DEPLOY_PROJECTS.map(({ name, directory }) => (
+            <div key={name} className="grid grid-cols-[4rem_1fr] px-3.5 py-2.5">
+              <span>{name}</span>
+              <code>{directory}</code>
+            </div>
+          ))}
         </Card>
         <p className="text-foreground mt-6 mb-1 text-base font-semibold">
           Remote caching
