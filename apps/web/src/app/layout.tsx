@@ -19,11 +19,11 @@ const fragmentMono = Fragment_Mono({
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_APP_URL || undefined,
   title: {
-    default: 'Web — Turborepo Example',
+    default: 'Turborepo Example',
     template: '%s — Turborepo Example',
   },
   description:
-    'A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, and TypeScript.',
+    'A small, finished Next.js monorepo with an app, a docs site and a shared UI package. No accounts needed.',
   openGraph: {
     type: 'website',
     siteName: 'Turborepo Example',
