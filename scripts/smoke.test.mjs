@@ -45,10 +45,14 @@ for (const { app, indexPath } of APPS) {
 
     before(
       async () => {
-        server = spawn('pnpm', ['--filter', app, 'start', '--port', '0'], {
-          detached: true,
-          stdio: ['ignore', 'pipe', 'inherit'],
-        });
+        server = spawn(
+          'pnpm',
+          ['--filter', `@repo/${app}`, 'start', '--port', '0'],
+          {
+            detached: true,
+            stdio: ['ignore', 'pipe', 'inherit'],
+          },
+        );
         runningServers.add(server);
         server.once('exit', () => runningServers.delete(server));
         url = await waitForUrl(server);
