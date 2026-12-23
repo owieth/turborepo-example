@@ -25,6 +25,8 @@ graph TD
 | `apps/web`  | Next.js application with Tailwind CSS | 3000 |
 | `apps/docs` | Nextra documentation site             | 3001 |
 
+Give every new app its own port in its `dev` script, for example `next dev --port 3002`. Without one, it can take the port of another app and `pnpm dev` fails.
+
 ### Packages
 
 | Package                         | Description                                                 |
