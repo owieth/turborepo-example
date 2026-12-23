@@ -1,4 +1,70 @@
+diff --git a/dist/components/breadcrumb.js b/dist/components/breadcrumb.js
+index 3f090ecc2beb4e4f3175cf43b21fd342a004b0e0..4ba02067620b73074a1a2bb025e28c1c10fe46f2 100644
+--- a/dist/components/breadcrumb.js
++++ b/dist/components/breadcrumb.js
+@@ -20,7 +20,7 @@ const Breadcrumb = (t0) => {
+   }
+   let t2;
+   if ($[2] !== t1) {
+-    t2 = /* @__PURE__ */ jsx("div", { className: "nextra-breadcrumb x:mt-1.5 x:flex x:items-center x:gap-1 x:overflow-hidden x:text-sm x:text-gray-600 x:dark:text-gray-400 x:contrast-more:text-current", children: t1 });
++    t2 = /* @__PURE__ */ jsx("nav", { "aria-label": "Breadcrumb", className: "nextra-breadcrumb x:mt-1.5 x:flex x:items-center x:gap-1 x:overflow-hidden x:text-sm x:text-gray-600 x:dark:text-gray-400 x:contrast-more:text-current", children: t1 });
+     $[2] = t1;
+     $[3] = t2;
+   } else {
+diff --git a/dist/components/copy-page.js b/dist/components/copy-page.js
+index 11a4d45711bf431315659d381ba77bc09a6eec08..312ea963be277527234e44435e92c3cf2c555195 100644
+--- a/dist/components/copy-page.js
++++ b/dist/components/copy-page.js
+@@ -178,7 +178,7 @@ const CopyPage = (t0) => {
+   }
+   let t11;
+   if ($[15] !== handleCopy) {
+-    t11 = /* @__PURE__ */ jsx(Select, { anchor: t6, className: "x:rounded-none", options: t9, value: "", selectedOption: t10, onChange: (value) => {
++    t11 = /* @__PURE__ */ jsx(Select, { title: "Copy page options", anchor: t6, className: "x:rounded-none", options: t9, value: "", selectedOption: t10, onChange: (value) => {
+       if (value === "copy") {
+         handleCopy();
+         return;
+diff --git a/dist/components/navbar/index.js b/dist/components/navbar/index.js
+index 35cb5c5e64c95a8bb54984ef408f69b638339c55..567a2945fad5d8dfc9a2522be1b8a16f49d7dbf9 100644
+--- a/dist/components/navbar/index.js
++++ b/dist/components/navbar/index.js
+@@ -53,7 +53,7 @@ const Navbar = (t0) => {
+     } else {
+       t7 = $[13];
+     }
+-    t8 = logoLink ? /* @__PURE__ */ jsx(NextLink, { href: typeof logoLink === "string" ? logoLink : "/", className: cn(logoClass, "x:transition-opacity x:focus-visible:nextra-focus x:hover:opacity-75"), "aria-label": "Home page", children: logo }) : /* @__PURE__ */ jsx("div", { className: logoClass, children: logo });
++    t8 = logoLink ? /* @__PURE__ */ jsx(NextLink, { href: typeof logoLink === "string" ? logoLink : "/", className: cn(logoClass, "x:transition-opacity x:focus-visible:nextra-focus x:hover:opacity-75"), children: logo }) : /* @__PURE__ */ jsx("div", { className: logoClass, children: logo });
+     $[0] = className;
+     $[1] = logo;
+     $[2] = logoLink;
+diff --git a/dist/components/pagination.js b/dist/components/pagination.js
+index cfd2b608f34fb08c40451686de32cc3b63e02eb0..ea02ea11ade047fb0c7c6a662a624fc252b79451 100644
+--- a/dist/components/pagination.js
++++ b/dist/components/pagination.js
+@@ -60,7 +60,7 @@ const Pagination = () => {
+   }
+   let t3;
+   if ($[5] !== t1 || $[6] !== t2) {
+-    t3 = /* @__PURE__ */ jsxs("div", { className: t0, children: [
++    t3 = /* @__PURE__ */ jsxs("nav", { "aria-label": "Pagination", className: t0, children: [
+       t1,
+       t2
+     ] });
+diff --git a/dist/mdx-components/wrapper.client.js b/dist/mdx-components/wrapper.client.js
+index 2805d8bc2499ddaca5df9848e5d6809faf847c5d..5361db9c046866735f7429b466a5d61c3f14b167 100644
+--- a/dist/mdx-components/wrapper.client.js
++++ b/dist/mdx-components/wrapper.client.js
+@@ -61,7 +61,7 @@ const ClientWrapper = (t0) => {
+   }
+   let t6;
+   if ($[14] !== date || $[15] !== themeConfig.lastUpdated) {
+-    t6 = date ? /* @__PURE__ */ jsx("div", { className: "x:mt-12 x:mb-8 x:text-xs x:text-gray-600 x:text-end x:dark:text-gray-400", children: cloneElement(themeConfig.lastUpdated, {
++    t6 = date ? /* @__PURE__ */ jsx("aside", { "aria-label": "Last updated", className: "x:mt-12 x:mb-8 x:text-xs x:text-gray-600 x:text-end x:dark:text-gray-400", children: cloneElement(themeConfig.lastUpdated, {
+       date: new Date(date)
+     }) }) : /* @__PURE__ */ jsx("div", { className: "x:mt-16" });
+     $[14] = date;
 diff --git a/dist/schemas.js b/dist/schemas.js
+index 060d0b98b76515e4f0a1cd9edb3c3f5d31597540..f17054ec71086d81f8242282a5e0bb42adbcb657 100644
 --- a/dist/schemas.js
 +++ b/dist/schemas.js
 @@ -65,7 +65,7 @@ const LayoutPropsSchema = z.strictObject({
