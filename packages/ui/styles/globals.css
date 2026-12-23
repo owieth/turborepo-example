@@ -19,6 +19,10 @@
 @theme inline {
   --breakpoint-xs: 23.75rem;
 
+  --font-sans:
+    var(--font-instrument-sans, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: var(--font-fragment-mono, ui-monospace), Menlo, monospace;
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
