@@ -71,6 +71,8 @@ pnpm ui:add login-01
 
 The block goes into `apps/web`, and the components it uses go into `packages/ui`. The command asks before it overwrites a component that already exists; answer no to keep the version in this repository.
 
+A block can import packages that the app does not have yet, such as `lucide-react`. Add them to the app with an exact version, for example `pnpm add --save-exact lucide-react@1.94.0`.
+
 Or create components manually in `packages/ui/components/` following the existing patterns.
 
 ## Utilities
