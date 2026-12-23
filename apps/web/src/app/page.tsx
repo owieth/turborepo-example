@@ -32,7 +32,7 @@ const FEATURES = [
       'CSS-first configuration with custom theme variables and dark mode.',
   },
   {
-    title: 'Nextra Documentation',
+    title: 'Fumadocs Documentation',
     description:
       'Full documentation site with MDX, search, and automatic navigation.',
   },

@@ -67,10 +67,10 @@ Or create components manually in `packages/ui/components/` following existing pa
 
 ## Project Structure
 
-| Directory                       | Purpose                   |
-| ------------------------------- | ------------------------- |
-| `apps/web`                      | Next.js application       |
-| `apps/docs`                     | Nextra documentation site |
-| `packages/ui`                   | Shared component library  |
-| `packages/tsconfig`             | TypeScript configurations |
-| `packages/eslint-config-custom` | ESLint configuration      |
+| Directory                       | Purpose                     |
+| ------------------------------- | --------------------------- |
+| `apps/web`                      | Next.js application         |
+| `apps/docs`                     | Fumadocs documentation site |
+| `packages/ui`                   | Shared component library    |
+| `packages/tsconfig`             | TypeScript configurations   |
+| `packages/eslint-config-custom` | ESLint configuration        |

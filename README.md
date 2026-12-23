@@ -23,7 +23,7 @@ graph TD
 | App         | Description                           | Port |
 | ----------- | ------------------------------------- | ---- |
 | `apps/web`  | Next.js application with Tailwind CSS | 3000 |
-| `apps/docs` | Nextra documentation site             | 3001 |
+| `apps/docs` | Fumadocs documentation site           | 3001 |
 
 Give every new app its own port in its `dev` script, for example `next dev --port 3002`. Without one, it can take the port of another app and `pnpm dev` fails.
 
@@ -71,7 +71,7 @@ pnpm dev
 turborepo-example/
   apps/
     web/                 Next.js application
-    docs/                Nextra documentation
+    docs/                Fumadocs documentation
   packages/
     ui/                  Shared component library
     tsconfig/            TypeScript configurations
@@ -105,7 +105,7 @@ See the [deployment guide](apps/docs/content/docs/deployment.mdx) for the full s
 - [Turborepo](https://turbo.build/) — Build orchestration
 - [pnpm](https://pnpm.io/) — Package management
 - [shadcn/ui](https://ui.shadcn.com/) — Component primitives
-- [Nextra](https://nextra.site/) — Documentation framework
+- [Fumadocs](https://www.fumadocs.dev/) — Documentation framework
 
 ## License
 
