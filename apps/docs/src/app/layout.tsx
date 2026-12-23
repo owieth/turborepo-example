@@ -6,18 +6,19 @@ import 'nextra-theme-docs/style.css';
 
 import './globals.css';
 
-import { SITE_URL } from '@/lib/site-url';
-
 const REPOSITORY_URL = 'https://github.com/owieth/turborepo-example';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: 'Turborepo Example — Documentation',
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL || undefined,
+  title: {
+    default: 'Turborepo Example Docs',
+    template: '%s — Turborepo Example Docs',
+  },
   description:
     'Documentation for the Turborepo Example monorepo template. Built with Next.js 16, React 19, Tailwind CSS v4, and TypeScript.',
   openGraph: {
     type: 'website',
-    siteName: 'Turborepo Example — Documentation',
+    siteName: 'Turborepo Example Docs',
     url: './',
   },
 };
