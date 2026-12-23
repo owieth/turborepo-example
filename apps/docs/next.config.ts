@@ -8,4 +8,7 @@ const withNextra = nextra({
 
 export default withNextra({
   reactStrictMode: true,
+  redirects() {
+    return [{ source: '/', destination: '/docs', permanent: false }];
+  },
 });
