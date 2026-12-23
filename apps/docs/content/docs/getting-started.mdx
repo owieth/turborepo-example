@@ -31,6 +31,14 @@ This runs:
 - **Web app** at [http://localhost:3000](http://localhost:3000)
 - **Docs site** at [http://localhost:3001/docs](http://localhost:3001/docs)
 
+Each app has a fixed port in its `dev` script. When you add an app, give it a port that no other app uses:
+
+```json
+"dev": "next dev --port 3002"
+```
+
+Without a port, the new app can take the port of another app and `pnpm dev` fails.
+
 ## Build
 
 ```bash
