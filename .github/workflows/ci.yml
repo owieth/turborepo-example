@@ -51,3 +51,7 @@ jobs:
       # Separate from check-types: both use .next/types and race when run together.
       - name: Build
         run: pnpm turbo run build
+
+      # Not pnpm test:smoke: that would start Turborepo again.
+      - name: Smoke test
+        run: node --test scripts/smoke.test.mjs
