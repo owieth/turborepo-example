@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "check-types": "tsc --noEmit",
     "test": "vitest run --coverage",
+    "clean": "rm -rf coverage",
     "ui:add": "pnpm dlx shadcn@4.24.1 add"
   },
   "devDependencies": {

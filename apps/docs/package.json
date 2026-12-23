@@ -7,6 +7,7 @@
     "build": "next build",
     "postbuild": "rm -rf public/_pagefind && pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start",
+    "clean": "rm -rf .next public/_pagefind",
     "check-types": "tsc --noEmit",
     "lint": "eslint ."
   },
