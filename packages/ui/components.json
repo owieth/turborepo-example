@@ -10,8 +10,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "ui": "@ui/components",
-    "components": "@ui/components",
-    "utils": "@ui/lib/utils"
+    "ui": "#components",
+    "components": "#components",
+    "hooks": "#hooks",
+    "lib": "#lib",
+    "utils": "#lib/utils"
   }
 }

@@ -1,10 +1,5 @@
 {
   "extends": "@repo/tsconfig/react-library.json",
   "include": ["."],
-  "exclude": ["dist", "build", "node_modules"],
-  "compilerOptions": {
-    "paths": {
-      "@ui/*": ["./*"]
-    }
-  }
+  "exclude": ["dist", "build", "node_modules"]
 }

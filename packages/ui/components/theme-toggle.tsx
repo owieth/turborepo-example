@@ -4,7 +4,7 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
 
-import { Button } from '@ui/components/button';
+import { Button } from '#components/button';
 
 const emptySubscribe = () => () => {};
 
