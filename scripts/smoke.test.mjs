@@ -69,5 +69,12 @@ for (const { app, indexPath } of APPS) {
       assert.equal(response.status, 200);
       assert.equal(new URL(response.url).pathname, indexPath);
     });
+
+    if (app === 'docs') {
+      it('serves the search index', async () => {
+        const response = await fetch(new URL('/_pagefind/pagefind.js', url));
+        assert.equal(response.status, 200);
+      });
+    }
   });
 }
