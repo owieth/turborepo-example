@@ -1,7 +1,7 @@
 import customConfig from 'eslint-config-custom';
 
 /** @type {import('eslint').Linter.Config[]} */
-export default [
+const config = [
   ...customConfig,
   {
     name: 'root/settings',
@@ -12,3 +12,5 @@ export default [
     },
   },
 ];
+
+export default config;
