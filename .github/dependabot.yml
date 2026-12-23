@@ -19,10 +19,9 @@ updates:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
     groups:
-      nextra:
+      fumadocs:
         patterns:
-          - 'nextra'
-          - 'nextra-theme-docs'
+          - 'fumadocs-*'
       nextjs:
         patterns:
           - 'next'
