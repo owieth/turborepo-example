@@ -8,7 +8,7 @@ Nextra-powered documentation site with MDX, full-text search, and theme customiz
 pnpm dev --filter docs
 ```
 
-Runs on [http://localhost:3001](http://localhost:3001).
+Runs on [http://localhost:3001/docs](http://localhost:3001/docs).
 
 ## Content Structure
 
