@@ -34,3 +34,7 @@ import { Button } from 'ui/components/button';
 ## Styling
 
 Global styles and Tailwind theme are defined in `styles/globals.css`. Apps import this file in their root layout.
+
+The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. `apps/web` loads them with `next/font` in its root layout. An app that does not load them falls back to system fonts.
+
+The `themeColor` values in `apps/web/src/app/layout.tsx` repeat the light and dark `--background` tokens as hex colors, so change them together.
