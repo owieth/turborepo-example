@@ -40,20 +40,5 @@
     "vite": "8.4.5",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@10.29.3",
-  "pnpm": {
-    "overrides": {
-      "katex@<0.18.2": "0.18.10",
-      "minimatch@>=7.0.0 <11.0.8": "11.0.22"
-    },
-    "onlyBuiltDependencies": [
-      "core-js-pure",
-      "esbuild",
-      "sharp",
-      "unrs-resolver"
-    ],
-    "patchedDependencies": {
-      "nextra-theme-docs@4.6.1": "patches/nextra-theme-docs@4.6.1.patch"
-    }
-  }
+  "packageManager": "pnpm@10.29.3"
 }
