@@ -4,12 +4,7 @@ Thank you for your interest in contributing to Turborepo Example.
 
 ## Setup
 
-```bash
-git clone https://github.com/owieth/turborepo-example.git
-cd turborepo-example
-pnpm install
-pnpm dev
-```
+Follow [Getting Started](README.md#getting-started) in the README.
 
 ## Development Workflow
 
@@ -27,7 +22,7 @@ pnpm dev
    pnpm lint
    pnpm check-types
    pnpm test
-   pnpm build
+   pnpm test:smoke
    ```
 
 3. Commit using [Conventional Commits](https://www.conventionalcommits.org/):
@@ -63,8 +58,10 @@ Use prefixes that match the commit type:
 
 ```bash
 cd packages/ui
-pnpm ui:add
+pnpm ui:add label
 ```
+
+Then follow the steps on the [UI Components](apps/docs/content/docs/ui-components.mdx#adding-components) page.
 
 Or create components manually in `packages/ui/components/` following existing patterns.
 
