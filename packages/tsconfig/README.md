@@ -16,7 +16,7 @@ Extend in your `tsconfig.json`:
 
 ```json
 {
-  "extends": "tsconfig/nextjs.json",
+  "extends": "@repo/tsconfig/nextjs.json",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],

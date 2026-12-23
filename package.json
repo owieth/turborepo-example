@@ -29,8 +29,8 @@
     ]
   },
   "devDependencies": {
+    "@repo/eslint-config-custom": "workspace:*",
     "eslint": "10.17.0",
-    "eslint-config-custom": "workspace:*",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
