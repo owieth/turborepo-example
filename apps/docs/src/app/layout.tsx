@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 
+import { FontPreloads } from './font-preloads';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
+        <FontPreloads />
         <RootProvider>{children}</RootProvider>
       </body>
     </html>

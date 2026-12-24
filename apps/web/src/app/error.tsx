@@ -16,7 +16,9 @@ export default function Error({
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-2xl font-bold text-balance">Something went wrong</h1>
+      <h1 className="text-2xl font-normal text-balance">
+        Something went wrong
+      </h1>
       <p className="text-muted-foreground text-pretty">
         An unexpected error occurred. Please try again.
       </p>

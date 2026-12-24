@@ -50,7 +50,7 @@ Grove is the theme shared by web and docs. Colors, radius and components come fr
 
 - **Home page:** `page.tsx` and its loading state `loading.tsx` in `apps/web/src/app`.
 - **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/*/src/app/layout.tsx`.
-- **Fonts:** replace the WOFF2 files and licenses in `packages/ui/styles/fonts`. Update the font faces and `--font-sans`, `--font-serif` and `--font-mono` in `packages/ui/styles/globals.css`.
+- **Fonts:** replace the WOFF2 files and licenses in `packages/ui/styles/fonts`. Update the font faces and `--font-sans`, `--font-serif` and `--font-mono` in `packages/ui/styles/globals.css`. If you rename the regular DM Sans or Fraunces file, update `apps/docs/src/app/font-preloads.tsx` too.
 - **Illustration:** replace `grove-light.webp` and `grove-dark.webp` in `packages/ui/styles` with images in a 6:7 ratio. The `grove` utility crops the top into an arch on the home page and in the docs sidebar.
 - **Docs:** adjust the sidebar banner in `apps/docs/src/app/docs/layout.tsx`, typography in `apps/docs/src/app/globals.css` and syntax colors in `apps/docs/source.config.ts`.
 - **Favicons:** `apps/*/src/app/favicon.ico`.
