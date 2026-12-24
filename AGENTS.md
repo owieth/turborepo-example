@@ -29,7 +29,7 @@ pnpm add --save-exact zod@<version> --filter @repo/web
 
 ## Components
 
-Shared components live in `packages/ui`. Run `pnpm ui:add label` there to add one, or `pnpm ui:add login-01` in `apps/web` to add a block. The command asks before it overwrites an existing file. Without a terminal it then stops with exit code 0 before it creates any files, also with `--yes`; `yes n | pnpm ui:add login-01` works and keeps the existing files. See [Adding Components](apps/docs/content/docs/ui-components.mdx#adding-components).
+Shared components live in `packages/ui`. Run `pnpm ui:add separator` there to add one, or `pnpm ui:add login-01` in `apps/web` to add a block. The command asks before it overwrites an existing file. Without a terminal it then stops with exit code 0 before it creates any files, also with `--yes`; `yes n | pnpm ui:add login-01` works and keeps the existing files. See [Adding Components](apps/docs/content/docs/ui-components.mdx#adding-components).
 
 Apps import `@repo/ui/components/button`. Files inside `packages/ui` import `#components/button`.
 

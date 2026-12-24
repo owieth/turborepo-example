@@ -10,13 +10,14 @@ Shared React component library built with shadcn/ui, Radix primitives, and Tailw
 | `Button`      | Button with variants (default, destructive, outline, secondary, ghost, link) |
 | `Card`        | Container with header, title, description, content and footer parts          |
 | `Input`       | Styled text input                                                            |
+| `Label`       | Name of a form field                                                         |
 | `Skeleton`    | Placeholder shown while content loads                                        |
 | `ThemeToggle` | Button that switches between light and dark mode, using `next-themes`        |
 
 ## Adding Components
 
 ```bash
-pnpm ui:add label
+pnpm ui:add separator
 ```
 
 The new files work without changes. See [`ui-components.mdx`](../../apps/docs/content/docs/ui-components.mdx#adding-components) for details.

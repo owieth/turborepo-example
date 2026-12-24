@@ -22,7 +22,7 @@ const CONTENTS = [
   },
   {
     title: 'Shared UI',
-    description: 'Six components, light and dark tokens',
+    description: 'Seven components, light and dark tokens',
     code: 'packages/ui',
   },
   {
