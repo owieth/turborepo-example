@@ -36,8 +36,8 @@ Inside this package, use the package imports from `package.json`, such as `#comp
 
 ## Styling
 
-Global styles and Tailwind theme are defined in `styles/globals.css`. Apps import this file in their root layout.
+Global styles and Tailwind theme are defined in `styles/globals.css`. `apps/web` imports this file in its root layout. `apps/docs` imports it in `src/app/globals.css` and maps the tokens to the colors of Fumadocs there.
 
-The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. `apps/web` loads them with `next/font` in its root layout. An app that does not load them falls back to system fonts.
+The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. Both apps load them with `next/font` in their root layouts. An app that does not load them falls back to system fonts.
 
-The `themeColor` values in `apps/web/src/app/layout.tsx` repeat the light and dark `--background` tokens as hex colors, so change them together.
+The `themeColor` values in `src/app/layout.tsx` of both apps repeat the light and dark `--background` tokens as hex colors, so change them together.

@@ -46,7 +46,7 @@ const NEXT_STEPS = [
   },
   {
     title: 'Change the look',
-    description: 'Colors and radius of the shared components',
+    description: 'Colors and radius of both apps',
     code: 'packages/ui/styles/globals.css',
   },
   {
