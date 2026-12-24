@@ -32,6 +32,7 @@ figure.shiki {
 /* Leave room for Copy on narrow screens without changing the copied text. */
 @media (max-width: 40rem) {
   figure.shiki pre {
+    width: auto;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     padding-right: 2rem;
