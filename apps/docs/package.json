@@ -1,5 +1,5 @@
 {
-  "name": "docs",
+  "name": "@repo/docs",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -11,23 +11,23 @@
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
+    "@repo/ui": "workspace:*",
     "fumadocs-core": "17.0.4",
     "fumadocs-mdx": "16.1.6",
     "fumadocs-ui": "17.0.4",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "ui": "workspace:*"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@repo/eslint-config-custom": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/mdx": "2.0.14",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "eslint-config-custom": "workspace:*",
     "tailwindcss": "4.3.5",
-    "tsconfig": "workspace:*",
     "typescript": "6.0.3"
   }
 }

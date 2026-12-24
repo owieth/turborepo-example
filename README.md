@@ -1,6 +1,21 @@
 # Turborepo Example
 
-A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.
+[![CI](https://github.com/owieth/turborepo-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/owieth/turborepo-example/actions/workflows/ci.yml)
+
+A small, finished Next.js monorepo with an app, a docs site and a shared UI package. No accounts needed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-dark.png">
+  <img alt="Home page of the web app: a short text about the template with a button, an input, a badge and other shared components inside the sentences" src=".github/assets/screenshot-light.png">
+</picture>
+
+## Why This Template
+
+- **Small enough to read.** Two apps, one UI package with six components, and two config packages.
+- **Finished.** Formatting, lint, types, unit tests, builds and a smoke test of both apps run on every pull request.
+- **Nothing to sign up for.** No database, login or API keys. `pnpm install` and `pnpm dev` are enough to start.
+
+Built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.
 
 ## Architecture
 
@@ -41,6 +56,10 @@ Give every new app its own port in its `dev` script, for example `next dev --por
 - [pnpm](https://pnpm.io/installation) >= 10
 
 ## Getting Started
+
+For your own project, start with [Use this template](https://github.com/new?template_name=turborepo-example&template_owner=owieth) and follow [Make It Yours](apps/docs/content/docs/make-it-yours.mdx). It covers what to rename, removing the docs app, and adding apps and packages.
+
+To try the template or contribute to it, clone this repository:
 
 ```bash
 git clone https://github.com/owieth/turborepo-example.git
@@ -92,7 +111,7 @@ Deploy each app as its own [Vercel](https://vercel.com/) project from the same r
 
 - `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_SITE_URL` are the public URLs of the web and docs apps. `NEXT_PUBLIC_DOCS_URL` is the docs link shown in the web app, including the `/docs` path.
 - Vercel skips builds of unaffected projects for repositories connected through GitHub.
-- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally.
+- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally. App builds on Vercel and on your machine do not share results, because `VERCEL_ENV` is part of their cache key.
 
 See the [deployment guide](apps/docs/content/docs/deployment.mdx) for the full setup, including other Git providers.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cn } from '../lib/utils';
+import { cn } from '#lib/utils';
 
 describe('cn', () => {
   it('drops falsy values and flattens conditional classes', () => {

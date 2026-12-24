@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Button } from '../components/button';
+import { Button } from '#components/button';
 
 describe('Button', () => {
   it('uses the default variant and size', () => {
@@ -13,7 +13,7 @@ describe('Button', () => {
 
   it.each([
     ['destructive', 'bg-destructive'],
-    ['outline', 'border-input'],
+    ['outline', 'bg-card'],
     ['secondary', 'bg-secondary'],
     ['ghost', 'hover:bg-accent'],
     ['link', 'hover:underline'],
@@ -65,7 +65,7 @@ describe('Button', () => {
     );
     const link = screen.getByRole('link', { name: 'Docs' });
     expect(link).toHaveAttribute('href', '/docs');
-    expect(link).toHaveClass('border-input');
+    expect(link).toHaveClass('bg-card');
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });

@@ -45,10 +45,14 @@ for (const { app, indexPath } of APPS) {
 
     before(
       async () => {
-        server = spawn('pnpm', ['--filter', app, 'start', '--port', '0'], {
-          detached: true,
-          stdio: ['ignore', 'pipe', 'inherit'],
-        });
+        server = spawn(
+          'pnpm',
+          ['--filter', `@repo/${app}`, 'start', '--port', '0'],
+          {
+            detached: true,
+            stdio: ['ignore', 'pipe', 'inherit'],
+          },
+        );
         runningServers.add(server);
         server.once('exit', () => runningServers.delete(server));
         url = await waitForUrl(server);
@@ -73,6 +77,18 @@ for (const { app, indexPath } of APPS) {
       const response = await fetch(url);
       assert.equal(response.status, 200);
       assert.equal(new URL(response.url).pathname, indexPath);
+    });
+
+    it('serves its favicon and share image', async () => {
+      const page = await (await fetch(new URL(indexPath, url))).text();
+      const image = page.match(/property="og:image" content="([^"]+)"/)?.[1];
+      assert.ok(image, 'The page has no share image');
+
+      for (const path of ['/favicon.ico', new URL(image).pathname]) {
+        const response = await fetch(new URL(path, url));
+        assert.equal(response.status, 200, path);
+        assert.match(response.headers.get('content-type'), /^image\//, path);
+      }
     });
 
     if (app === 'docs') {

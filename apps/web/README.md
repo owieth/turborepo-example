@@ -7,7 +7,7 @@ Next.js application with Tailwind CSS and shared UI components.
 From the repository root:
 
 ```bash
-pnpm dev --filter web
+pnpm dev --filter @repo/web
 ```
 
 Runs on [http://localhost:3000](http://localhost:3000).

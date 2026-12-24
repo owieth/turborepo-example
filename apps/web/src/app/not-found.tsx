@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@ui/components/button';
+import { Button } from '@repo/ui/components/button';
 
 export default function NotFound() {
   return (

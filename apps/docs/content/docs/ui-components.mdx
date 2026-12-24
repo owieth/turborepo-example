@@ -28,7 +28,7 @@ A versatile button component with multiple variants and sizes.
 ### Usage
 
 ```tsx
-import { Button } from '@ui/components/button';
+import { Button } from '@repo/ui/components/button';
 
 export function Example() {
   return (
@@ -60,6 +60,17 @@ Review the dependency changes before you commit. Only packages the component nee
 git diff --patience package.json ../../pnpm-lock.yaml
 ```
 
+To add a [block](https://ui.shadcn.com/blocks) to the web app, run the command there instead:
+
+```bash
+cd apps/web
+pnpm ui:add login-01
+```
+
+The block goes into `apps/web`, and the components it uses go into `packages/ui`. The command asks before it overwrites a component that already exists; answer no to keep the version in this repository.
+
+A block can import packages that the app does not have yet, such as `lucide-react`. Add them to the app with an exact version, for example `pnpm add --save-exact lucide-react@1.94.0`.
+
 Or create components manually in `packages/ui/components/` following the existing patterns.
 
 ## Utilities
@@ -69,7 +80,7 @@ Or create components manually in `packages/ui/components/` following the existin
 Joins class names and resolves conflicts between Tailwind classes, using the [`cn`](https://github.com/shadcn-ui/cn) package:
 
 ```tsx
-import { cn } from '@ui/lib/utils';
+import { cn } from '@repo/ui/lib/utils';
 
 cn('px-4 py-2', condition && 'bg-primary', className);
 ```

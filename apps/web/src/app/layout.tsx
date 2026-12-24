@@ -1,17 +1,29 @@
 import type { Metadata, Viewport } from 'next';
+import { Fragment_Mono, Instrument_Sans } from 'next/font/google';
 
-import 'ui/styles/globals.css';
+import '@repo/ui/styles/globals.css';
 
 import { Providers } from './providers';
+
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  variable: '--font-instrument-sans',
+});
+
+const fragmentMono = Fragment_Mono({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-fragment-mono',
+});
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_APP_URL || undefined,
   title: {
-    default: 'Web — Turborepo Example',
+    default: 'Turborepo Example',
     template: '%s — Turborepo Example',
   },
   description:
-    'A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, and TypeScript.',
+    'A small, finished Next.js monorepo with an app, a docs site and a shared UI package. No accounts needed.',
   openGraph: {
     type: 'website',
     siteName: 'Turborepo Example',
@@ -21,8 +33,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#020817' },
+    { media: '(prefers-color-scheme: light)', color: '#fbfbfa' },
+    { media: '(prefers-color-scheme: dark)', color: '#121314' },
   ],
 };
 
@@ -32,8 +44,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
+    <html
+      lang="en"
+      className={`${instrumentSans.variable} ${fragmentMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

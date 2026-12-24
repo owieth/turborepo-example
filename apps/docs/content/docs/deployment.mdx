@@ -40,10 +40,10 @@ For repositories connected through GitHub, Vercel skips projects that a commit d
 With another Git provider, set the Ignored Build Step in the project settings. For the web project:
 
 ```bash
-npx turbo query affected --base=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^1} --packages web --exit-code
+npx turbo query affected --base=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^1} --packages @repo/web --exit-code
 ```
 
-Use `--packages docs` for the docs project. This replaces the deprecated `turbo-ignore` package.
+Use `--packages @repo/docs` for the docs project. This replaces the deprecated `turbo-ignore` package.
 
 ## Remote Caching
 
@@ -53,3 +53,5 @@ Builds on Vercel use [Remote Caching](https://vercel.com/docs/monorepos/remote-c
 pnpm turbo login
 pnpm turbo link
 ```
+
+App builds on Vercel and on your machine do not share results, because `VERCEL_ENV` is part of their cache key.

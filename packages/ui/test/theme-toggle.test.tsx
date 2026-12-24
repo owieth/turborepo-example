@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useTheme } from 'next-themes';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ThemeToggle } from '../components/theme-toggle';
+import { ThemeToggle } from '#components/theme-toggle';
 
 vi.mock('next-themes', () => ({ useTheme: vi.fn() }));
 

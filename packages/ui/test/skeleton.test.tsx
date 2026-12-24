@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Skeleton } from '../components/skeleton';
+import { Skeleton } from '#components/skeleton';
 
 describe('Skeleton', () => {
   it('pulses and takes its shape from className', () => {

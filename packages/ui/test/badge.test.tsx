@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Badge } from '../components/badge';
+import { Badge } from '#components/badge';
 
 describe('Badge', () => {
   it('uses the default variant', () => {

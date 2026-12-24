@@ -1,0 +1,167 @@
+---
+title: Make It Yours
+description: Turn the template into your own project
+---
+
+A checklist for your own project. Every section except the first is optional and works on its own.
+
+After each section, install and run all checks from the repository root:
+
+```bash
+pnpm install
+pnpm format
+pnpm deps:lint
+pnpm lint
+pnpm check-types
+pnpm test
+pnpm test:smoke
+```
+
+## Create Your Copy
+
+Click [Use this template](https://github.com/new?template_name=turborepo-example&template_owner=owieth) on GitHub and clone your new repository. Or create a local copy without GitHub:
+
+```bash
+pnpm dlx create-turbo@latest my-project --package-manager pnpm \
+  --example https://github.com/owieth/turborepo-example
+```
+
+Both start with a fresh Git history. Run `pnpm install` once in the new folder, also after `create-turbo`: it sets up the pre-commit hook.
+
+## Rename the Project
+
+- List every line with the old project or owner name, and replace them:
+
+  ```bash
+  git grep -nIiE 'turborepo.example|owieth|winkler' -- \
+    ':!docs' ':!*make-it-yours.mdx'
+  ```
+
+  This covers `package.json`, the page titles, the links to GitHub, the README, the docs footer and the report link in `SECURITY.md`. The `@repo/*` package names can stay.
+
+- Add your name and year to `LICENSE`. The MIT License asks you to keep the existing notice for the code you took over, so this is the only match that stays.
+- Rewrite the texts about the template: the top and the Getting Started section of `README.md`, "Supported Versions" in `SECURITY.md`, the `description` in `src/app/layout.tsx` of both apps, and `apps/docs/content/docs/index.mdx`.
+- Replace the share images and README screenshots listed under [Change the Look](#change-the-look). They show the old name, which the search cannot find.
+- Delete the landing page with `rm -r docs`, and its line in the README. This folder at the root is a separate page for GitHub Pages, not the docs app. If you keep it, rename the project there too.
+
+## Change the Look
+
+Colors and fonts apply to the web app. The docs app keeps those of its docs framework.
+
+- **Home page:** `page.tsx` and its loading state `loading.tsx` in `apps/web/src/app`.
+- **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/web/src/app/layout.tsx`.
+- **Fonts:** loaded in `apps/web/src/app/layout.tsx`, and used by `--font-sans` and `--font-mono` in `packages/ui/styles/globals.css`.
+- **Favicons:** `apps/*/src/app/favicon.ico`.
+- **Share images:** `opengraph-image.png` (1200 × 630) and its text `opengraph-image.alt.txt` in `apps/*/src/app`.
+- **README screenshots:** `screenshot-light.png` and `screenshot-dark.png` in `.github/assets`.
+- **GitHub share image:** replace `.github/assets/social-preview.png` (1280 × 640), then upload it under Settings → General → Social preview.
+
+## Remove the Docs App
+
+This also deletes this page, so read the rest of it on GitHub.
+
+- Delete the app: `rm -r apps/docs`.
+- Delete what only the docs framework, Nextra, needs. With the patch still listed, `pnpm install` fails with `ERR_PNPM_UNUSED_PATCH`.
+  - the `patches` folder
+  - `patchedDependencies`, the `katex` override and `core-js-pure` in `pnpm-workspace.yaml`
+  - the `nextra` group in `.github/dependabot.yml`
+  - `_pagefind/` in `.gitignore`
+- In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `serves the search index` test.
+- In `apps/web`, delete `DOCS_URL`, its two links and the docs examples from `src/app/page.tsx`, and `NEXT_PUBLIC_DOCS_URL` from `turbo.json` and `.env.example`.
+- Correct the remaining mentions, mostly in the README files:
+
+  ```bash
+  git grep -niE 'docs/|docs site|(both|two) apps|nextra|docs_url|site_url'
+  ```
+
+## Add an App
+
+This example adds `apps/admin` on port 3002.
+
+- Copy the web app without its build output:
+
+  ```bash
+  cp -R apps/web apps/admin
+  cd apps/admin
+  rm -rf node_modules .next .turbo
+  cd ../..
+  ```
+
+- In `apps/admin/package.json`, change the name to `@repo/admin` and the port in the `dev` script to 3002. Every app needs its own port.
+- Replace port 3000, `@repo/web` and `apps/web` in the other files. `git grep` does not search new files, so use:
+
+  ```bash
+  grep -rnE '3000|@repo/web|apps/web' apps/admin
+  ```
+
+- In `apps/admin/src/app`, change the titles in `layout.tsx`, the content of `page.tsx` and `loading.tsx`, and the share image with its text.
+- Add `{ app: 'admin', indexPath: '/' }` to `APPS` in `scripts/smoke.test.mjs`.
+- Add the app to the tables in the README. It deploys as its own project, see [Deployment](/docs/deployment).
+
+## Add a Package
+
+This example adds `packages/utils`. It needs no build step, because the apps compile its source.
+
+- Create `packages/utils/package.json`. Use the same TypeScript version as the other packages:
+
+  ```json
+  {
+    "name": "@repo/utils",
+    "version": "0.0.0",
+    "private": true,
+    "exports": {
+      "./*": "./src/*.ts"
+    },
+    "scripts": {
+      "lint": "eslint . --max-warnings 0",
+      "check-types": "tsc --noEmit"
+    },
+    "devDependencies": {
+      "@repo/eslint-config-custom": "workspace:*",
+      "@repo/tsconfig": "workspace:*",
+      "typescript": "6.0.3"
+    }
+  }
+  ```
+
+- Create `packages/utils/tsconfig.json`:
+
+  ```json
+  {
+    "extends": "@repo/tsconfig/react-library.json",
+    "include": ["."],
+    "exclude": ["node_modules"]
+  }
+  ```
+
+- Add your code, for example `packages/utils/src/initials.ts`:
+
+  ```ts
+  export function initials(name: string) {
+    return name
+      .split(' ')
+      .map(word => word.charAt(0))
+      .join('');
+  }
+  ```
+
+- Add `"@repo/utils": "workspace:*"` to the `dependencies` of each app that uses it, run `pnpm install`, and import it:
+
+  ```ts
+  import { initials } from '@repo/utils/initials';
+  ```
+
+For unit tests, copy the `test` script, the Vitest setup and its dependencies from `packages/ui`, and set `coverage.include` in `vitest.config.ts` to `['src/**/*.ts']`.
+
+## Turn On the GitHub Settings
+
+A copy does not take over the settings of the template. All of them are free for public repositories.
+
+- **Settings → Rulesets → Rulesets:** add a branch ruleset for the default branch that requires the status check `Lint, Type Check & Build`. GitHub suggests the name once CI has run. Private repositories need GitHub Pro, Team or Enterprise.
+- **Settings → Advanced Security:** turn on private vulnerability reporting, secret scanning and push protection.
+  - Private vulnerability reporting is only for public repositories. In a private one, the report link in `SECURITY.md` does not work, so name another contact there.
+  - In private repositories, secret scanning and push protection need an organization on GitHub Team or Enterprise with the paid Secret Protection.
+
+## Finish
+
+- Delete this page: `make-it-yours.mdx`, its line in `_meta.ts`, and the links to it in `README.md` and `getting-started.mdx`.
