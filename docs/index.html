@@ -6,17 +6,17 @@
     <title>Turborepo Example — Modern Monorepo Template</title>
     <meta
       name="description"
-      content="A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 5.9, Turborepo, and pnpm workspaces. Production-ready with shared UI library, documentation site, and strict type safety."
+      content="A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces. Production-ready with shared UI library, documentation site, and strict type safety."
     />
     <link rel="canonical" href="https://owieth.github.io/turborepo-example/" />
     <meta
       name="theme-color"
-      content="#fafafa"
+      content="#fff9eb"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#0a0a0a"
+      content="#102c22"
       media="(prefers-color-scheme: dark)"
     />
 
@@ -27,7 +27,7 @@
     />
     <meta
       property="og:description"
-      content="A modern monorepo template with Next.js 16, React 19, Tailwind CSS v4, TypeScript 5.9, Turborepo, and pnpm workspaces."
+      content="A modern monorepo template with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -45,38 +45,38 @@
     />
     <meta
       name="twitter:description"
-      content="A modern monorepo template with Next.js 16, React 19, Tailwind CSS v4, TypeScript 5.9, Turborepo, and pnpm workspaces."
+      content="A modern monorepo template with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces."
     />
 
     <style>
       :root {
-        --bg: #fafafa;
-        --surface: #fff;
-        --text: #0a0a0a;
-        --text-secondary: #525252;
-        --text-tertiary: #a3a3a3;
-        --accent: #0ea5e9;
-        --accent-subtle: #e0f2fe;
-        --border: #e5e5e5;
-        --code-bg: #f5f5f5;
-        --code-text: #1e293b;
-        --tag-bg: #f0f0f0;
-        --tag-text: #404040;
+        --bg: #fff9eb;
+        --surface: #fffcf4;
+        --text: #173c2b;
+        --text-secondary: #475d4d;
+        --text-tertiary: #475d4d;
+        --accent: #913c17;
+        --accent-subtle: #efead7;
+        --border: #cfcbb5;
+        --code-bg: #efead7;
+        --code-text: #173c2b;
+        --tag-bg: #efead7;
+        --tag-text: #173c2b;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0a0a0a;
-          --surface: #141414;
-          --text: #fafafa;
-          --text-secondary: #a3a3a3;
-          --text-tertiary: #525252;
-          --accent: #38bdf8;
-          --accent-subtle: #0c2d48;
-          --border: #262626;
-          --code-bg: #1a1a1a;
-          --code-text: #e2e8f0;
-          --tag-bg: #1f1f1f;
-          --tag-text: #d4d4d4;
+          --bg: #102c22;
+          --surface: #15362a;
+          --text: #fff2d7;
+          --text-secondary: #c7cfbb;
+          --text-tertiary: #c7cfbb;
+          --accent: #ffad74;
+          --accent-subtle: #1d4032;
+          --border: #426453;
+          --code-bg: #1d4032;
+          --code-text: #fff2d7;
+          --tag-bg: #1d4032;
+          --tag-text: #fff2d7;
         }
       }
 
@@ -121,7 +121,8 @@
       }
       .hero h1 {
         font-size: clamp(36px, 6vw, 56px);
-        font-weight: 800;
+        font-family: Georgia, serif;
+        font-weight: 400;
         letter-spacing: -0.03em;
         line-height: 1.1;
         text-wrap: balance;
@@ -161,18 +162,17 @@
       .btn {
         display: inline-block;
         padding: 12px 28px;
-        border-radius: 8px;
         font-size: 15px;
         font-weight: 600;
         text-decoration: none;
-        transition: opacity 0.15s;
+        border-radius: 999px;
       }
       .btn:hover {
         opacity: 0.85;
       }
       .btn-primary {
-        background: var(--accent);
-        color: #fff;
+        background: var(--text);
+        color: var(--bg);
       }
       .btn-secondary {
         background: var(--surface);
@@ -188,8 +188,10 @@
         border-top: 1px solid var(--border);
       }
       h2 {
-        font-size: 28px;
-        font-weight: 700;
+        font-family: Georgia, serif;
+        color: var(--accent);
+        font-size: 32px;
+        font-weight: 400;
         letter-spacing: -0.02em;
         margin-bottom: 8px;
         text-wrap: balance;
@@ -362,7 +364,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "Turborepo Example",
-        "description": "A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 5.9, Turborepo, and pnpm workspaces.",
+        "description": "A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0, Turborepo, and pnpm workspaces.",
         "url": "https://owieth.github.io/turborepo-example/",
         "codeRepository": "https://github.com/owieth/turborepo-example",
         "programmingLanguage": ["TypeScript", "JavaScript", "CSS"],
@@ -383,14 +385,13 @@
         <span class="hero-label">Open Source Template</span>
         <h1>Turborepo Example</h1>
         <p>
-          A modern monorepo template with everything you need to build, ship,
-          and scale.
+          Two apps, one root. A Next.js web app and a Fumadocs site share components and the Grove theme.
         </p>
         <div class="badge-row">
           <span class="badge">Next.js 16</span>
           <span class="badge">React 19</span>
           <span class="badge">Tailwind CSS v4</span>
-          <span class="badge">TypeScript 5.9</span>
+          <span class="badge">TypeScript 6.0</span>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#quick-start">Get Started</a>
@@ -406,37 +407,37 @@
       <section>
         <h2>Tech Stack</h2>
         <p class="section-desc">
-          Built on a modern, production-ready foundation.
+          Versions pinned in the workspace.
         </p>
         <div class="grid-2">
           <div class="card tech-card">
             <div>
               <h3>Next.js</h3>
-              <span class="tech-version">16.1.7</span>
+              <span class="tech-version">16.5.3</span>
             </div>
           </div>
           <div class="card tech-card">
             <div>
               <h3>React</h3>
-              <span class="tech-version">19.2.4</span>
+              <span class="tech-version">19.3.1</span>
             </div>
           </div>
           <div class="card tech-card">
             <div>
               <h3>Tailwind CSS</h3>
-              <span class="tech-version">4.2.1</span>
+              <span class="tech-version">4.3.5</span>
             </div>
           </div>
           <div class="card tech-card">
             <div>
               <h3>TypeScript</h3>
-              <span class="tech-version">5.9.3</span>
+              <span class="tech-version">6.0.3</span>
             </div>
           </div>
           <div class="card tech-card">
             <div>
               <h3>Turborepo</h3>
-              <span class="tech-version">2.8.12</span>
+              <span class="tech-version">2.11.17</span>
             </div>
           </div>
           <div class="card tech-card">
