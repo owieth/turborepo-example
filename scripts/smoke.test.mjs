@@ -121,6 +121,13 @@ for (const { app, indexPath } of APPS) {
         );
         assert.equal(response.status, 200);
       });
+
+      it('answers unknown pages with 404', async () => {
+        for (const path of ['/docs/index', '/docs/unknown']) {
+          const response = await fetch(new URL(path, url));
+          assert.equal(response.status, 404, path);
+        }
+      });
     }
   });
 }
