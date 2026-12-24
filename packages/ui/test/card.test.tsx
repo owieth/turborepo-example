@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '../components/card';
+} from '#components/card';
 
 describe('Card', () => {
   it('composes its parts with the title as a heading', () => {

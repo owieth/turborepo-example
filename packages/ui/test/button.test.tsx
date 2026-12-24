@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Button } from '../components/button';
+import { Button } from '#components/button';
 
 describe('Button', () => {
   it('uses the default variant and size', () => {

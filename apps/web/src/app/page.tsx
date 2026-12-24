@@ -1,9 +1,9 @@
-import { Badge } from '@ui/components/badge';
-import { Button } from '@ui/components/button';
-import { Card } from '@ui/components/card';
-import { Input } from '@ui/components/input';
-import { Skeleton } from '@ui/components/skeleton';
-import { ThemeToggle } from '@ui/components/theme-toggle';
+import { Badge } from '@repo/ui/components/badge';
+import { Button } from '@repo/ui/components/button';
+import { Card } from '@repo/ui/components/card';
+import { Input } from '@repo/ui/components/input';
+import { Skeleton } from '@repo/ui/components/skeleton';
+import { ThemeToggle } from '@repo/ui/components/theme-toggle';
 
 const REPOSITORY_URL = 'https://github.com/owieth/turborepo-example';
 const DOCS_URL =

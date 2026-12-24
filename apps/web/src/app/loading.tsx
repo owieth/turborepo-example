@@ -1,4 +1,4 @@
-import { Skeleton } from '@ui/components/skeleton';
+import { Skeleton } from '@repo/ui/components/skeleton';
 
 const INTRODUCTION_LINES = 12;
 

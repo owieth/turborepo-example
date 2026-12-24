@@ -16,14 +16,13 @@ Extend in your `tsconfig.json`:
 
 ```json
 {
-  "extends": "tsconfig/nextjs.json",
+  "extends": "@repo/tsconfig/nextjs.json",
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"],
-      "@ui/*": ["../../packages/ui/*"]
+      "@/*": ["./src/*"]
     }
   }
 }
 ```
 
-Each app sets its own `paths`: TypeScript resolves them relative to the file that defines them, and does not merge them with the preset.
+Each app sets its own `paths`: TypeScript resolves them relative to the file that defines them, and does not merge them with the preset. Use them only for files of the same app. Import other packages by name, for example `@repo/ui/components/button`, so that their `exports` apply.

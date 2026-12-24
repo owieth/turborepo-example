@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Fragment_Mono, Instrument_Sans } from 'next/font/google';
 
-import 'ui/styles/globals.css';
+import '@repo/ui/styles/globals.css';
 
 import { Providers } from './providers';
 
