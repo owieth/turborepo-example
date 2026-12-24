@@ -303,9 +303,6 @@
         color: var(--text);
         font-weight: 600;
       }
-      .tree .note {
-        color: var(--text-tertiary);
-      }
 
       /* What's inside */
       .item-row {
@@ -352,9 +349,7 @@
       }
       footer a {
         color: var(--accent);
-        text-decoration: none;
-      }
-      footer a:hover {
+
         text-decoration: underline;
       }
     </style>
@@ -561,8 +556,13 @@
       <!-- Quick Start -->
       <section id="quick-start">
         <h2>Quick Start</h2>
-        <p class="section-desc">Up and running in under a minute.</p>
-        <div class="code-block">
+        <p class="section-desc">Clone the repository and start both apps.</p>
+        <div
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="Quick start commands"
+        >
           <pre><span class="comment"># Clone the repository</span>
 git clone https://github.com/owieth/turborepo-example.git
 cd turborepo-example
@@ -578,25 +578,26 @@ pnpm dev</pre>
       <!-- Project Structure -->
       <section>
         <h2>Project Structure</h2>
-        <p class="section-desc">A clean, scalable monorepo layout.</p>
-        <div class="tree">
-          <span class="dir">turborepo-example/</span>
-          <span class="dir"> apps/</span>
-          <span class="dir">web/</span>
-          <span class="note"> Next.js application</span>
-          <span class="dir">docs/</span>
-          <span class="note"> Fumadocs documentation</span>
-          <span class="dir"> packages/</span>
-          <span class="dir">ui/</span>
-          <span class="note"> Shared component library</span>
-          <span class="dir">tsconfig/</span>
-          <span class="note"> TypeScript configurations</span>
-          <span class="dir">eslint-config-custom/</span>
-          <span class="note"> ESLint shared config</span> package.json
-          <span class="note"> Root monorepo config</span> turbo.json
-          <span class="note"> Turborepo task orchestration</span>
-          pnpm-workspace.yaml <span class="note"> Workspace definition</span>
-        </div>
+        <p class="section-desc">
+          The apps share UI components and configuration from packages/.
+        </p>
+        <pre
+          class="tree"
+          tabindex="0"
+          aria-label="Workspace directories and key files"
+        ><span class="dir">turborepo-example/</span>
+├── <span class="dir">apps/</span>
+│   ├── docs/
+│   └── web/
+├── <span class="dir">docs/</span> (GitHub Pages)
+├── <span class="dir">packages/</span>
+│   ├── eslint-config-custom/
+│   ├── tsconfig/
+│   └── ui/
+├── <span class="dir">scripts/</span>
+├── package.json
+├── pnpm-workspace.yaml
+└── turbo.json</pre>
       </section>
     </main>
 

@@ -45,7 +45,7 @@ Both apps use Next.js 16, React 19, Tailwind CSS v4 and TypeScript 6. Turborepo 
 - [Try the components](http://localhost:3001/docs/ui-components) with the dev server running, or [read the examples](apps/docs/content/docs/ui-components.mdx).
 - [Change Grove](apps/docs/content/docs/make-it-yours.mdx#change-the-look) in the [shared stylesheet](packages/ui/styles/globals.css). The font files and their licenses are in [styles/fonts](packages/ui/styles/fonts).
 - [Add an app](apps/docs/content/docs/make-it-yours.mdx) with its own development port, such as `next dev --port 3002`.
-- The [GitHub Pages landing page](docs/index.html) is separate from the Fumadocs app.
+- The [GitHub Pages landing page](https://owieth.github.io/turborepo-example/) is separate from the Fumadocs app.
 
 ## Checks
 
