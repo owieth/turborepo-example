@@ -6,12 +6,15 @@ import './globals.css';
 
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
+  display: 'optional',
   variable: '--font-instrument-sans',
 });
 
 const fragmentMono = Fragment_Mono({
   subsets: ['latin'],
   weight: '400',
+  // The adjusted fallback is Arial, which is not monospaced.
+  adjustFontFallback: false,
   variable: '--font-fragment-mono',
 });
 
