@@ -57,6 +57,10 @@ Give every new app its own port in its `dev` script, for example `next dev --por
 
 ## Getting Started
 
+For your own project, start with [Use this template](https://github.com/new?template_name=turborepo-example&template_owner=owieth) and follow [Make It Yours](apps/docs/content/docs/make-it-yours.mdx). It covers what to rename, removing the docs app, and adding apps and packages.
+
+To try the template or contribute to it, clone this repository:
+
 ```bash
 git clone https://github.com/owieth/turborepo-example.git
 cd turborepo-example
@@ -107,7 +111,7 @@ Deploy each app as its own [Vercel](https://vercel.com/) project from the same r
 
 - `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_SITE_URL` are the public URLs of the web and docs apps. `NEXT_PUBLIC_DOCS_URL` is the docs link shown in the web app, including the `/docs` path.
 - Vercel skips builds of unaffected projects for repositories connected through GitHub.
-- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally.
+- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally. App builds on Vercel and on your machine do not share results, because `VERCEL_ENV` is part of their cache key.
 
 See the [deployment guide](apps/docs/content/docs/deployment.mdx) for the full setup, including other Git providers.
 

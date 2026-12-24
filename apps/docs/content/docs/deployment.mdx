@@ -55,3 +55,5 @@ Builds on Vercel use [Remote Caching](https://vercel.com/docs/monorepos/remote-c
 pnpm turbo login
 pnpm turbo link
 ```
+
+App builds on Vercel and on your machine do not share results, because `VERCEL_ENV` is part of their cache key.
