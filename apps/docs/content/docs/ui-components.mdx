@@ -3,7 +3,28 @@ title: UI Components
 description: Shared component library documentation
 ---
 
-The `packages/ui` package provides shared React components built with shadcn/ui patterns.
+import { Preview } from '@/components/preview';
+import { BadgeExample } from '@/examples/badge';
+import { ButtonSizesExample } from '@/examples/button-sizes';
+import { ButtonVariantsExample } from '@/examples/button-variants';
+import { CardExample } from '@/examples/card';
+import { FormExample } from '@/examples/form';
+import { InputExample } from '@/examples/input';
+import { LabelExample } from '@/examples/label';
+import { SkeletonExample } from '@/examples/skeleton';
+import { ThemeToggleExample } from '@/examples/theme-toggle';
+
+The `packages/ui` package provides shared React components built with shadcn/ui patterns. The examples on this page are the real components, so a change in `packages/ui` shows up here and in the web app.
+
+## Badge
+
+A short label for a status or category.
+
+<Preview>
+  <BadgeExample />
+</Preview>
+
+<include>../../src/examples/badge.tsx</include>
 
 ## Button
 
@@ -18,30 +39,84 @@ A versatile button component with multiple variants and sizes.
 - `ghost` — Minimal button
 - `link` — Link-styled button
 
+<Preview>
+  <ButtonVariantsExample />
+</Preview>
+
+<include>../../src/examples/button-variants.tsx</include>
+
 ### Sizes
 
 - `default` — Standard size (h-10)
 - `sm` — Small (h-9)
 - `lg` — Large (h-11)
-- `icon` — Square icon button (h-10 w-10)
+- `icon` — Square icon button (h-10 w-10), needs an `aria-label`
 
-### Usage
+<Preview>
+  <ButtonSizesExample />
+</Preview>
 
-```tsx
-import { Button } from '@repo/ui/components/button';
+<include>../../src/examples/button-sizes.tsx</include>
 
-export function Example() {
-  return (
-    <div>
-      <Button>Default</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button variant="outline" size="sm">
-        Small Outline
-      </Button>
-    </div>
-  );
-}
-```
+## Card
+
+A container with optional header, title, description, content and footer parts.
+
+<Preview>
+  <CardExample />
+</Preview>
+
+<include>../../src/examples/card.tsx</include>
+
+## Input
+
+A text input that takes every attribute of the native element. Give it a `Label` or an `aria-label`.
+
+<Preview>
+  <InputExample />
+</Preview>
+
+<include>../../src/examples/input.tsx</include>
+
+## Label
+
+Names a form field. A click on it focuses the field whose `id` matches `htmlFor`.
+
+<Preview>
+  <LabelExample />
+</Preview>
+
+<include>../../src/examples/label.tsx</include>
+
+### Form Example
+
+`Label`, `Input` and `Button` together. The browser checks the fields; replace the submit handler with your own.
+
+<Preview>
+  <FormExample />
+</Preview>
+
+<include>../../src/examples/form.tsx</include>
+
+## Skeleton
+
+A placeholder for content that is still loading. Set its size with `className`.
+
+<Preview>
+  <SkeletonExample />
+</Preview>
+
+<include>../../src/examples/skeleton.tsx</include>
+
+## Theme Toggle
+
+Switches between light and dark mode. It needs the `ThemeProvider` of `next-themes` around the app, which both apps have.
+
+<Preview>
+  <ThemeToggleExample />
+</Preview>
+
+<include>../../src/examples/theme-toggle.tsx</include>
 
 ## Adding Components
 
@@ -49,7 +124,7 @@ Use the shadcn CLI to add new components:
 
 ```bash
 cd packages/ui
-pnpm ui:add label
+pnpm ui:add separator
 ```
 
 The new files work as they are: they import `cn` from the [`cn`](https://github.com/shadcn-ui/cn) package, which `packages/ui` already uses. The pre-commit hook formats them when you commit.
@@ -72,6 +147,8 @@ The block goes into `apps/web`, and the components it uses go into `packages/ui`
 A block can import packages that the app does not have yet, such as `lucide-react`. Add them to the app with an exact version, for example `pnpm add --save-exact lucide-react@1.94.0`.
 
 Or create components manually in `packages/ui/components/` following the existing patterns.
+
+To show a component on this page, add an example to `apps/docs/src/examples` and use it as the others do in `ui-components.mdx`. The code block reads the same file, so it always matches the preview.
 
 ## Utilities
 
