@@ -114,6 +114,13 @@ for (const { app, indexPath } of APPS) {
           );
         }
       });
+
+      it('ignores an unsupported search mode', async () => {
+        const response = await fetch(
+          new URL('/api/search?query=vercel&mode=vector', url),
+        );
+        assert.equal(response.status, 200);
+      });
     }
   });
 }

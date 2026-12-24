@@ -15,11 +15,16 @@ function mayContainTypo(query: string) {
 }
 
 export async function GET(request: Request) {
-  const response = await exactSearch.GET(request);
+  const url = new URL(request.url);
+  // Fumadocs would start a vector search, which fails without embeddings.
+  url.searchParams.delete('mode');
+  const searchRequest = new Request(url);
+
+  const response = await exactSearch.GET(searchRequest);
   const results: unknown[] = await response.clone().json();
-  const query = new URL(request.url).searchParams.get('query') ?? '';
+  const query = url.searchParams.get('query') ?? '';
   if (results.length > 0 || !mayContainTypo(query)) return response;
 
   // Allowing typos in short words would match unrelated ones.
-  return typoSearch.GET(request);
+  return typoSearch.GET(searchRequest);
 }
