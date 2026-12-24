@@ -1,20 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Fragment_Mono, Instrument_Sans } from 'next/font/google';
 
 import '@repo/ui/styles/globals.css';
 
 import { Providers } from './providers';
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument-sans',
-});
-
-const fragmentMono = Fragment_Mono({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-fragment-mono',
-});
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_APP_URL || undefined,
@@ -33,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfbfa' },
-    { media: '(prefers-color-scheme: dark)', color: '#121314' },
+    { media: '(prefers-color-scheme: light)', color: '#fff9eb' },
+    { media: '(prefers-color-scheme: dark)', color: '#102c22' },
   ],
 };
 
@@ -44,11 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${instrumentSans.variable} ${fragmentMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
         <Providers>{children}</Providers>
       </body>

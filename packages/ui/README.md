@@ -38,6 +38,6 @@ Inside this package, use the package imports from `package.json`, such as `#comp
 
 Global styles and Tailwind theme are defined in `styles/globals.css`. `apps/web` imports this file in its root layout. `apps/docs` imports it in `src/app/globals.css` and maps the tokens to the colors of Fumadocs there.
 
-The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. Both apps load them with `next/font` in their root layouts. An app that does not load them falls back to system fonts.
+Grove uses Fraunces for headings, DM Sans for text and Space Mono for code. The Latin WOFF2 files and their SIL Open Font License notices live in `styles/fonts`. Update the font faces and Tailwind font variables in `styles/globals.css` together. The `grove` utility loads one illustration per theme.
 
 The `themeColor` values in `src/app/layout.tsx` of both apps repeat the light and dark `--background` tokens as hex colors, so change them together.

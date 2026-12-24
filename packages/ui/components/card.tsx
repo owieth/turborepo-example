@@ -4,7 +4,7 @@ function Card({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       className={cn(
-        'bg-card text-card-foreground rounded-lg border shadow-xs',
+        'bg-card text-card-foreground rounded-lg border',
         className,
       )}
       {...props}
@@ -24,7 +24,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
 function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
   return (
     <h3
-      className={cn('text-base leading-tight font-semibold', className)}
+      className={cn('font-serif text-xl leading-tight', className)}
       {...props}
     />
   );

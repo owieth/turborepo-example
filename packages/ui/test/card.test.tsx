@@ -31,7 +31,7 @@ describe('Card', () => {
   it.each([
     ['Card', Card, 'rounded-lg', 'rounded-none'],
     ['CardHeader', CardHeader, 'p-6', 'p-2'],
-    ['CardTitle', CardTitle, 'text-base', 'text-lg'],
+    ['CardTitle', CardTitle, 'text-xl', 'text-lg'],
     ['CardDescription', CardDescription, 'text-sm', 'text-xs'],
     ['CardContent', CardContent, 'p-6', 'p-2'],
     ['CardFooter', CardFooter, 'p-6', 'p-2'],
