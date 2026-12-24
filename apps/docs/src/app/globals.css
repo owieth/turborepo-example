@@ -16,13 +16,16 @@
 #nd-page h1 {
   @apply font-serif text-5xl font-normal tracking-[-0.05em] md:text-6xl;
 }
+main#nd-page h2 {
+  @apply font-normal;
+}
 #nd-page .prose h2 {
   @apply text-rust font-serif text-3xl font-normal tracking-tight;
 }
 #nd-page .prose h3:not(.not-prose *) {
   @apply font-serif text-2xl font-normal;
 }
-#nd-sidebar a[data-active='true'] {
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] {
   @apply bg-primary text-primary-foreground rounded-full;
 }
 figure.shiki {
