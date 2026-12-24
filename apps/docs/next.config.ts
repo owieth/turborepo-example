@@ -10,7 +10,7 @@ export default withMDX({
   rewrites() {
     return [
       // Next.js would serve the page of /docs here.
-      { source: '/docs/index', destination: '/404' },
+      { source: '/docs/index', destination: '/docs/not-found' },
       { source: '/docs/:path*.md', destination: '/markdown/docs/:path*.md' },
     ];
   },
