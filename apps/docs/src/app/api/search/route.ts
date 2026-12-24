@@ -8,10 +8,10 @@ const exactSearch = createFromSource(source);
 const typoSearch = createFromSource(source, { search: { tolerance: 2 } });
 
 function mayContainTypo(query: string) {
-  return query
-    .trim()
-    .split(/\s+/)
-    .every(word => word.length >= MIN_TYPO_WORD_LENGTH);
+  const words = query.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  return (
+    words.length > 0 && words.every(word => word.length >= MIN_TYPO_WORD_LENGTH)
+  );
 }
 
 export async function GET(request: Request) {
