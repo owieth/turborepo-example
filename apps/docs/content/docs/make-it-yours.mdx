@@ -62,7 +62,7 @@ This also deletes this page, so read the rest of it on GitHub.
 
 - Delete the app: `rm -r apps/docs`.
 - Delete the group of the docs framework, `fumadocs`, from `.github/dependabot.yml`.
-- In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `finds pages through the search` test.
+- In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `if (app === 'docs')` block with its tests.
 - In `apps/web`, delete `DOCS_URL`, its two links and the docs examples from `src/app/page.tsx`, and `NEXT_PUBLIC_DOCS_URL` from `turbo.json` and `.env.example`.
 - Correct the remaining mentions, mostly in the README files:
 

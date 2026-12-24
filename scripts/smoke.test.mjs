@@ -98,6 +98,36 @@ for (const { app, indexPath } of APPS) {
         const results = await response.json();
         assert.ok(results.some(result => result.url === '/docs/deployment'));
       });
+
+      it('finds commands and words with a typo', async () => {
+        for (const [query, page] of [
+          ['ui:add', '/docs/ui-components'],
+          ['deplyo', '/docs/deployment'],
+        ]) {
+          const response = await fetch(
+            new URL(`/api/search?query=${query}`, url),
+          );
+          const results = await response.json();
+          assert.ok(
+            results.some(result => result.url === page),
+            query,
+          );
+        }
+      });
+
+      it('ignores an unsupported search mode', async () => {
+        const response = await fetch(
+          new URL('/api/search?query=vercel&mode=vector', url),
+        );
+        assert.equal(response.status, 200);
+      });
+
+      it('answers unknown pages with 404', async () => {
+        for (const path of ['/docs/index', '/docs/unknown']) {
+          const response = await fetch(new URL(path, url));
+          assert.equal(response.status, 404, path);
+        }
+      });
     }
   });
 }
