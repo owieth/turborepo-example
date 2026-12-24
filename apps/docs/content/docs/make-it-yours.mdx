@@ -61,17 +61,13 @@ Colors and fonts apply to the web app. The docs app keeps those of its docs fram
 This also deletes this page, so read the rest of it on GitHub.
 
 - Delete the app: `rm -r apps/docs`.
-- Delete what only the docs framework, Nextra, needs. With the patch still listed, `pnpm install` fails with `ERR_PNPM_UNUSED_PATCH`.
-  - the `patches` folder
-  - `patchedDependencies`, the `katex` override and `core-js-pure` in `pnpm-workspace.yaml`
-  - the `nextra` group in `.github/dependabot.yml`
-  - `_pagefind/` in `.gitignore`
-- In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `serves the search index` test.
+- Delete the group of the docs framework, `fumadocs`, from `.github/dependabot.yml`.
+- In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `finds pages through the search` test.
 - In `apps/web`, delete `DOCS_URL`, its two links and the docs examples from `src/app/page.tsx`, and `NEXT_PUBLIC_DOCS_URL` from `turbo.json` and `.env.example`.
 - Correct the remaining mentions, mostly in the README files:
 
   ```bash
-  git grep -niE 'docs/|docs site|(both|two) apps|nextra|docs_url|site_url'
+  git grep -niE 'docs/|docs site|(both|two) apps|fumadocs|docs_url|site_url'
   ```
 
 ## Add an App
@@ -164,4 +160,4 @@ A copy does not take over the settings of the template. All of them are free for
 
 ## Finish
 
-- Delete this page: `make-it-yours.mdx`, its line in `_meta.ts`, and the links to it in `README.md` and `getting-started.mdx`.
+- Delete this page: `make-it-yours.mdx`, its line in `meta.json`, and the links to it in `README.md` and `getting-started.mdx`.
