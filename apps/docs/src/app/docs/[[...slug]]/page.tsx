@@ -7,11 +7,11 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   PageLastUpdate,
-  ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
+import { PageMenu } from '@/components/page-menu';
 import { REPOSITORY_URL } from '@/lib/repository';
 import { source } from '@/lib/source';
 
@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
       </DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
+        <PageMenu
           markdownUrl={markdownUrl}
           githubUrl={`${REPOSITORY_URL}/blob/main/apps/docs/content/docs/${page.path}`}
         />
