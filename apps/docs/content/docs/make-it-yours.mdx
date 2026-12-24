@@ -46,14 +46,16 @@ Both start with a fresh Git history. Run `pnpm install` once in the new folder, 
 
 ## Change the Look
 
-Colors, radius and components come from `packages/ui`, so a change there applies to both apps.
+Grove is the theme shared by web and docs. Colors, radius and components come from `packages/ui`, so a change there applies to both apps.
 
 - **Home page:** `page.tsx` and its loading state `loading.tsx` in `apps/web/src/app`.
 - **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/*/src/app/layout.tsx`.
-- **Fonts:** loaded in `apps/*/src/app/layout.tsx`, and used by `--font-sans` and `--font-mono` in `packages/ui/styles/globals.css`.
+- **Fonts:** replace the WOFF2 files and licenses in `packages/ui/styles/fonts`. Update the font faces and `--font-sans`, `--font-serif` and `--font-mono` in `packages/ui/styles/globals.css`.
+- **Illustration:** replace `grove-light.webp` and `grove-dark.webp` in `packages/ui/styles` with images in a 6:7 ratio. The `grove` utility crops the top into an arch on the home page and in the docs sidebar.
+- **Docs:** adjust the sidebar banner in `apps/docs/src/app/docs/layout.tsx`, typography in `apps/docs/src/app/globals.css` and syntax colors in `apps/docs/source.config.ts`.
 - **Favicons:** `apps/*/src/app/favicon.ico`.
 - **Share images:** `opengraph-image.png` (1200 × 630) and its text `opengraph-image.alt.txt` in `apps/*/src/app`.
-- **README screenshots:** `screenshot-light.png` and `screenshot-dark.png` in `.github/assets`.
+- **README screenshots:** `screenshot-light.png`, `screenshot-dark.png`, `docs-light.png` and `docs-dark.png` in `.github/assets`.
 - **GitHub share image:** replace `.github/assets/social-preview.png` (1280 × 640), then upload it under Settings → General → Social preview.
 
 ## Remove the Docs App
@@ -63,7 +65,7 @@ This also deletes this page, so read the rest of it on GitHub.
 - Delete the app: `rm -r apps/docs`.
 - Delete the group of the docs framework, `fumadocs`, from `.github/dependabot.yml`.
 - In `scripts/smoke.test.mjs`, delete the `docs` entry in `APPS` and the `if (app === 'docs')` block with its tests.
-- In `apps/web`, delete `DOCS_URL`, its two links and the docs examples from `src/app/page.tsx`, and `NEXT_PUBLIC_DOCS_URL` from `turbo.json` and `.env.example`.
+- In `apps/web`, delete `DOCS_URL`, its links and the docs references from `src/app/page.tsx`, and `NEXT_PUBLIC_DOCS_URL` from `turbo.json` and `.env.example`.
 - Correct the remaining mentions, mostly in the README files:
 
   ```bash
