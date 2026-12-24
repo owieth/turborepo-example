@@ -11,6 +11,7 @@ import {
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { notFound } from 'next/navigation';
 
+import { PageFooter } from '@/components/page-footer';
 import { PageMenu } from '@/components/page-menu';
 import { REPOSITORY_URL } from '@/lib/repository';
 import { source } from '@/lib/source';
@@ -40,7 +41,10 @@ export default async function Page({ params }: Props) {
   const markdownUrl = `${page.url}.md`;
 
   return (
-    <DocsPage toc={toc}>
+    <DocsPage
+      toc={toc}
+      footer={{ children: <PageFooter pageTitle={page.data.title} /> }}
+    >
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">
         {page.data.description}
