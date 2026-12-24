@@ -98,6 +98,22 @@ for (const { app, indexPath } of APPS) {
         const results = await response.json();
         assert.ok(results.some(result => result.url === '/docs/deployment'));
       });
+
+      it('finds commands and words with a typo', async () => {
+        for (const [query, page] of [
+          ['ui:add', '/docs/ui-components'],
+          ['deplyo', '/docs/deployment'],
+        ]) {
+          const response = await fetch(
+            new URL(`/api/search?query=${query}`, url),
+          );
+          const results = await response.json();
+          assert.ok(
+            results.some(result => result.url === page),
+            query,
+          );
+        }
+      });
     }
   });
 }
