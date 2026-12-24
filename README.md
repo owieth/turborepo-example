@@ -111,7 +111,7 @@ Deploy each app as its own [Vercel](https://vercel.com/) project from the same r
 
 - `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_SITE_URL` are the public URLs of the web and docs apps. `NEXT_PUBLIC_DOCS_URL` is the docs link shown in the web app, including the `/docs` path.
 - Vercel skips builds of unaffected projects for repositories connected through GitHub.
-- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally.
+- Builds on Vercel use Remote Caching. Run `pnpm turbo login` and `pnpm turbo link` to use the same cache locally. App builds on Vercel and on your machine do not share results, because `VERCEL_ENV` is part of their cache key.
 
 See the [deployment guide](apps/docs/content/docs/deployment.mdx) for the full setup, including other Git providers.
 
