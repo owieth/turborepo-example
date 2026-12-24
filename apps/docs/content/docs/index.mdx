@@ -3,13 +3,13 @@ title: Introduction
 description: A modern monorepo template built with Next.js 16, React 19, Tailwind CSS v4, TypeScript 6.0
 ---
 
-# Turborepo Example
-
 A modern monorepo template built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, and **TypeScript 6.0**. Powered by [Turborepo](https://turbo.build/) for fast, incremental builds across all apps and packages.
 
 [GitHub Repository](https://github.com/owieth/turborepo-example)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fowieth%2Fturborepo-example&root-directory=apps%2Fweb)
+<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fowieth%2Fturborepo-example&root-directory=apps%2Fweb">
+  <img src="https://vercel.com/button" alt="Deploy with Vercel" />
+</a>
 
 The button copies the repository to your Git account and deploys the web app. To add the docs app, import your copy again as described in [Deployment](/docs/deployment).
 
@@ -31,9 +31,9 @@ All apps and packages use TypeScript in strict mode with a shared base configura
 
 Styling is handled by Tailwind CSS v4 with a shared configuration, giving all apps a consistent design system out of the box.
 
-### Nextra Documentation Site
+### Fumadocs Documentation Site
 
-A dedicated documentation app (`apps/docs`) built with [Nextra](https://nextra.site), providing a ready-to-use docs site with search, navigation, and MDX support.
+A dedicated documentation app (`apps/docs`) built with [Fumadocs](https://www.fumadocs.dev), providing a ready-to-use docs site with search, navigation, and MDX support.
 
 ### pnpm Workspaces
 
@@ -41,27 +41,27 @@ The monorepo uses [pnpm workspaces](https://pnpm.io/workspaces) for dependency m
 
 ## Project Structure
 
-<FileTree>
-  <FileTree.Folder name="apps" defaultOpen>
-    <FileTree.Folder name="web">
-      <FileTree.File name="Next.js 16 web application" />
-    </FileTree.Folder>
-    <FileTree.Folder name="docs">
-      <FileTree.File name="Nextra documentation site" />
-    </FileTree.Folder>
-  </FileTree.Folder>
-  <FileTree.Folder name="packages" defaultOpen>
-    <FileTree.Folder name="ui">
-      <FileTree.File name="Shared component library (shadcn/ui)" />
-    </FileTree.Folder>
-    <FileTree.Folder name="tsconfig">
-      <FileTree.File name="Shared TypeScript configuration" />
-    </FileTree.Folder>
-    <FileTree.Folder name="eslint-config-custom">
-      <FileTree.File name="Shared ESLint configuration" />
-    </FileTree.Folder>
-  </FileTree.Folder>
-</FileTree>
+<Files>
+  <Folder name="apps" defaultOpen>
+    <Folder name="web">
+      <File name="Next.js 16 web application" />
+    </Folder>
+    <Folder name="docs">
+      <File name="Fumadocs documentation site" />
+    </Folder>
+  </Folder>
+  <Folder name="packages" defaultOpen>
+    <Folder name="ui">
+      <File name="Shared component library (shadcn/ui)" />
+    </Folder>
+    <Folder name="tsconfig">
+      <File name="Shared TypeScript configuration" />
+    </Folder>
+    <Folder name="eslint-config-custom">
+      <File name="Shared ESLint configuration" />
+    </Folder>
+  </Folder>
+</Files>
 
 ## Quick Start
 
@@ -72,7 +72,7 @@ Follow [Getting Started](/docs/getting-started) to install the monorepo and run 
 - **Source Code**: [github.com/owieth/turborepo-example](https://github.com/owieth/turborepo-example)
 - **Issues**: [GitHub Issues](https://github.com/owieth/turborepo-example/issues)
 - **Turborepo Docs**: [turbo.build](https://turbo.build/)
-- **Nextra Docs**: [nextra.site](https://nextra.site)
+- **Fumadocs Docs**: [fumadocs.dev](https://www.fumadocs.dev)
 
 ## License
 

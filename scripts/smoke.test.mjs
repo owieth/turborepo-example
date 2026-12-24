@@ -92,9 +92,11 @@ for (const { app, indexPath } of APPS) {
     });
 
     if (app === 'docs') {
-      it('serves the search index', async () => {
-        const response = await fetch(new URL('/_pagefind/pagefind.js', url));
+      it('finds pages through the search', async () => {
+        const response = await fetch(new URL('/api/search?query=vercel', url));
         assert.equal(response.status, 200);
+        const results = await response.json();
+        assert.ok(results.some(result => result.url === '/docs/deployment'));
       });
     }
   });

@@ -17,7 +17,7 @@ const CONTENTS = [
   },
   {
     title: 'Docs site',
-    description: 'Nextra with MDX pages and full text search',
+    description: 'Fumadocs with MDX pages and full text search',
     code: 'apps/docs',
   },
   {

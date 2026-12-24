@@ -1,14 +1,15 @@
-import nextra from 'nextra';
+import { createMDX } from 'fumadocs-mdx/next';
 
-const withNextra = nextra({
-  search: {
-    codeblocks: false,
-  },
-});
+const withMDX = createMDX();
 
-export default withNextra({
+export default withMDX({
   reactStrictMode: true,
   redirects() {
     return [{ source: '/', destination: '/docs', permanent: false }];
+  },
+  rewrites() {
+    return [
+      { source: '/docs/:path*.md', destination: '/markdown/docs/:path*.md' },
+    ];
   },
 });

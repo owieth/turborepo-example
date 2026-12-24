@@ -1,0 +1,11 @@
+{
+  "pages": [
+    "getting-started",
+    "make-it-yours",
+    "ui-components",
+    "architecture",
+    "deployment",
+    "...",
+    "!index"
+  ]
+}
