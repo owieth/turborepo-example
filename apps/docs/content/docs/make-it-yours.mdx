@@ -42,10 +42,13 @@ Both start with a fresh Git history. Run `pnpm install` once in the new folder, 
   This covers `package.json`, the page titles, the links to GitHub, the README, the docs footer and the report link in `SECURITY.md`. The `@repo/*` package names can stay.
 
 - Add your name and year to `LICENSE`. The MIT License asks you to keep the existing notice for the code you took over, so this is the only match that stays.
-- Rewrite the texts about the template: the top and the Getting Started section of `README.md`, the `description` in `src/app/layout.tsx` of both apps, and `apps/docs/content/docs/index.mdx`.
+- Rewrite the texts about the template: the top and the Getting Started section of `README.md`, "Supported Versions" in `SECURITY.md`, the `description` in `src/app/layout.tsx` of both apps, and `apps/docs/content/docs/index.mdx`.
+- Replace the share images and README screenshots listed under [Change the Look](#change-the-look). They show the old name, which the search cannot find.
 - Delete the landing page with `rm -r docs`, and its line in the README. This folder at the root is a separate page for GitHub Pages, not the docs app. If you keep it, rename the project there too.
 
 ## Change the Look
+
+Colors and fonts apply to the web app. The docs app keeps those of its docs framework.
 
 - **Home page:** `page.tsx` and its loading state `loading.tsx` in `apps/web/src/app`.
 - **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/web/src/app/layout.tsx`.
@@ -70,7 +73,7 @@ This also deletes this page, so read the rest of it on GitHub.
 - Correct the remaining mentions, mostly in the README files:
 
   ```bash
-  git grep -nE 'apps/docs|docs/|Nextra|DOCS_URL|SITE_URL'
+  git grep -niE 'docs/|docs site|(both|two) apps|nextra|docs_url|site_url'
   ```
 
 ## Add an App
@@ -87,13 +90,13 @@ This example adds `apps/admin` on port 3002.
   ```
 
 - In `apps/admin/package.json`, change the name to `@repo/admin` and the port in the `dev` script to 3002. Every app needs its own port.
-- Replace port 3000 and `@repo/web` in the other files. `git grep` does not search new files, so use:
+- Replace port 3000, `@repo/web` and `apps/web` in the other files. `git grep` does not search new files, so use:
 
   ```bash
-  grep -rnE '3000|@repo/web' apps/admin
+  grep -rnE '3000|@repo/web|apps/web' apps/admin
   ```
 
-- Change the titles in `src/app/layout.tsx` and the content of `src/app/page.tsx`.
+- In `apps/admin/src/app`, change the titles in `layout.tsx`, the content of `page.tsx` and `loading.tsx`, and the share image with its text.
 - Add `{ app: 'admin', indexPath: '/' }` to `APPS` in `scripts/smoke.test.mjs`.
 - Add the app to the tables in the README. It deploys as its own project, see [Deployment](/docs/deployment).
 
@@ -150,14 +153,16 @@ This example adds `packages/utils`. It needs no build step, because the apps com
   import { initials } from '@repo/utils/initials';
   ```
 
-For unit tests, copy the `test` script, the Vitest setup and its dependencies from `packages/ui`.
+For unit tests, copy the `test` script, the Vitest setup and its dependencies from `packages/ui`, and set `coverage.include` in `vitest.config.ts` to `['src/**/*.ts']`.
 
 ## Turn On the GitHub Settings
 
-A copy does not take over the settings of the template.
+A copy does not take over the settings of the template. All of them are free for public repositories.
 
-- **Settings → Rules → Rulesets:** add a branch ruleset for the default branch that requires the status check `Lint, Type Check & Build`. GitHub suggests the name once CI has run.
-- **Settings → Advanced Security:** turn on private vulnerability reporting, which the link in `SECURITY.md` needs, as well as secret scanning and push protection. Private repositories need a paid plan for the last two.
+- **Settings → Rulesets → Rulesets:** add a branch ruleset for the default branch that requires the status check `Lint, Type Check & Build`. GitHub suggests the name once CI has run. Private repositories need GitHub Pro, Team or Enterprise.
+- **Settings → Advanced Security:** turn on private vulnerability reporting, secret scanning and push protection.
+  - Private vulnerability reporting is only for public repositories. In a private one, the report link in `SECURITY.md` does not work, so name another contact there.
+  - In private repositories, secret scanning and push protection need an organization on GitHub Team or Enterprise with the paid Secret Protection.
 
 ## Finish
 
