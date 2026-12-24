@@ -46,11 +46,11 @@ Both start with a fresh Git history. Run `pnpm install` once in the new folder, 
 
 ## Change the Look
 
-Colors and fonts apply to the web app. The docs app keeps those of its docs framework.
+Colors, radius and components come from `packages/ui`, so a change there applies to both apps.
 
 - **Home page:** `page.tsx` and its loading state `loading.tsx` in `apps/web/src/app`.
-- **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/web/src/app/layout.tsx`.
-- **Fonts:** loaded in `apps/web/src/app/layout.tsx`, and used by `--font-sans` and `--font-mono` in `packages/ui/styles/globals.css`.
+- **Colors and radius:** `packages/ui/styles/globals.css`. Repeat the two `--background` colors as `themeColor` in `apps/*/src/app/layout.tsx`.
+- **Fonts:** loaded in `apps/*/src/app/layout.tsx`, and used by `--font-sans` and `--font-mono` in `packages/ui/styles/globals.css`.
 - **Favicons:** `apps/*/src/app/favicon.ico`.
 - **Share images:** `opengraph-image.png` (1200 × 630) and its text `opengraph-image.alt.txt` in `apps/*/src/app`.
 - **README screenshots:** `screenshot-light.png` and `screenshot-dark.png` in `.github/assets`.

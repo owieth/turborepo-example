@@ -10,13 +10,14 @@ Shared React component library built with shadcn/ui, Radix primitives, and Tailw
 | `Button`      | Button with variants (default, destructive, outline, secondary, ghost, link) |
 | `Card`        | Container with header, title, description, content and footer parts          |
 | `Input`       | Styled text input                                                            |
+| `Label`       | Name of a form field                                                         |
 | `Skeleton`    | Placeholder shown while content loads                                        |
 | `ThemeToggle` | Button that switches between light and dark mode, using `next-themes`        |
 
 ## Adding Components
 
 ```bash
-pnpm ui:add label
+pnpm ui:add separator
 ```
 
 The new files work without changes. See [`ui-components.mdx`](../../apps/docs/content/docs/ui-components.mdx#adding-components) for details.
@@ -35,8 +36,8 @@ Inside this package, use the package imports from `package.json`, such as `#comp
 
 ## Styling
 
-Global styles and Tailwind theme are defined in `styles/globals.css`. Apps import this file in their root layout.
+Global styles and Tailwind theme are defined in `styles/globals.css`. `apps/web` imports this file in its root layout. `apps/docs` imports it in `src/app/globals.css` and maps the tokens to the colors of Fumadocs there.
 
-The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. `apps/web` loads them with `next/font` in its root layout. An app that does not load them falls back to system fonts.
+The theme uses two fonts through CSS variables: `--font-instrument-sans` for text and `--font-fragment-mono` for code. Both apps load them with `next/font` in their root layouts. An app that does not load them falls back to system fonts.
 
-The `themeColor` values in `apps/web/src/app/layout.tsx` repeat the light and dark `--background` tokens as hex colors, so change them together.
+The `themeColor` values in `src/app/layout.tsx` of both apps repeat the light and dark `--background` tokens as hex colors, so change them together.

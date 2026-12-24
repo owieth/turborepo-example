@@ -11,7 +11,7 @@ A small, finished Next.js monorepo with an app, a docs site and a shared UI pack
 
 ## Why This Template
 
-- **Small enough to read.** Two apps, one UI package with six components, and two config packages.
+- **Small enough to read.** Two apps, one UI package with seven components, and two config packages.
 - **Finished.** Formatting, lint, types, unit tests, builds and a smoke test of both apps run on every pull request.
 - **Nothing to sign up for.** No database, login or API keys. `pnpm install` and `pnpm dev` are enough to start.
 

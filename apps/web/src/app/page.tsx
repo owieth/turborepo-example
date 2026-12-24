@@ -22,7 +22,7 @@ const CONTENTS = [
   },
   {
     title: 'Shared UI',
-    description: 'Six components, light and dark tokens',
+    description: 'Seven components, light and dark tokens',
     code: 'packages/ui',
   },
   {
@@ -46,7 +46,7 @@ const NEXT_STEPS = [
   },
   {
     title: 'Change the look',
-    description: 'Colors and radius of the shared components',
+    description: 'Colors and radius of both apps',
     code: 'packages/ui/styles/globals.css',
   },
   {

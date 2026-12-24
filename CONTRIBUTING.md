@@ -58,7 +58,7 @@ Use prefixes that match the commit type:
 
 ```bash
 cd packages/ui
-pnpm ui:add label
+pnpm ui:add separator
 ```
 
 Then follow the steps on the [UI Components](apps/docs/content/docs/ui-components.mdx#adding-components) page.
