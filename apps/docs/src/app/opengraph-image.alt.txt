@@ -1,1 +1,1 @@
-Turborepo Example Docs. Set it up, change it, deploy it.
+Turborepo Example Docs. Read the guide. Setup, UI and deployment.
