@@ -57,6 +57,10 @@ Give every new app its own port in its `dev` script, for example `next dev --por
 
 ## Getting Started
 
+For your own project, start with [Use this template](https://github.com/new?template_name=turborepo-example&template_owner=owieth) and follow [Make It Yours](apps/docs/content/docs/make-it-yours.mdx). It covers what to rename, removing the docs app, and adding apps and packages.
+
+To try the template or contribute to it, clone this repository:
+
 ```bash
 git clone https://github.com/owieth/turborepo-example.git
 cd turborepo-example

@@ -5,6 +5,7 @@ const meta: MetaRecord = {
   // first page, because hidden pages are not part of the page order.
   index: { display: 'hidden', theme: { pagination: false } },
   'getting-started': '',
+  'make-it-yours': '',
   'ui-components': '',
   architecture: '',
   deployment: '',
